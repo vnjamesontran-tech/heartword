@@ -66,22 +66,174 @@ body:has(#phone) header,.narrow:has(#phone)>.steps,.narrow:has(#phone)>.tag{disp
  #dock:has(#phone) #phone{width:78px}
  #dock:has(#phone) button{font-size:12px}
 }
+/* Library and verse tags */
+.library-title .btn{padding:10px 17px;gap:6px}
+.library-title .btn svg{width:18px}
+.lib-tools{display:grid;grid-template-columns:minmax(0,1fr) 192px 204px;align-items:end;gap:14px}
+.lib-query,.pick-control{position:relative;min-width:0}
+.lib-query input,.picker select{width:100%;min-width:0;height:48px;background:#fff;border:1px solid #ccd2d0;font:inherit;color:inherit;border-radius:11px}
+.lib-query input{padding:0 11px 0 43px}
+.lib-query input::placeholder,#tagInput::placeholder{color:#718088}
+.lib-query svg,.pick-control svg{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;color:#59707a}
+.lib-query svg{left:14px}
+.picker{min-width:0}
+.picker label{font-size:13px;color:#536b77;line-height:1.3;margin:0 0 6px 2px}
+.picker select{appearance:none;-webkit-appearance:none;padding:0 31px 0 13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.picker select:focus{outline:2px solid #ca6a42;outline-offset:2px}
+.pick-control svg{right:11px;width:17px}
+.lib-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:8px;margin:15px 0 0}
+#statusFilter{display:flex;gap:4px;align-items:center;max-width:100%}
+#statusFilter button{border-radius:0;font-size:15px;min-height:45px;gap:8px;padding:8px 12px 10px;color:#546974;border-bottom:3px solid transparent}
+#statusFilter button[aria-pressed=true]{color:#a9421c;border-color:#bf522a}
+#statusFilter button span{display:inline-block;min-width:23px;border-radius:16px;text-align:center;background:#eaece8;font:600 13px/22px system-ui;padding:0 6px;color:#445b63}
+#statusFilter button[aria-pressed=true] span{color:#9a401e;background:#f5e3d5}
+#resetSlot button{font-size:14px;padding:6px 0;min-height:38px}
+#libraryNote p{margin:0;padding:12px 0;font-size:14px;color:#526977;border-top:1px solid #e5e2d9}
+#rows{margin-bottom:28px}
+.lib-entry{border-top:1px solid #dedfd7;padding:0 0 15px;min-width:0}
+.lib-open{position:relative;text-align:left;padding:16px 30px 1px 0;width:100%;display:block;border-radius:0}
+.lib-open .lib-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lib-top b{font-size:18px;font-weight:650;overflow-wrap:anywhere}
+.lib-top strong{font-weight:600;flex-shrink:0}
+.lib-open svg{position:absolute;right:0;top:20px;color:#81908d}
+.lib-open .clip{font-weight:400;font-size:15px;color:#394f58;margin-top:4px}
+.lib-open small{display:block;font-weight:400;margin-top:4px}
+.lib-group{border-top:1px solid #e4e1d7}
+.lib-group+.lib-group{margin-top:8px}
+.lib-group summary{display:flex;gap:9px;align-items:center;list-style:none;font-weight:650;color:#2b6058;margin:0;line-height:1.35;font-size:17px;background:#e7f0e9;padding:13px 15px;border-radius:8px}
+.lib-group summary::-webkit-details-marker{display:none}
+.lib-group summary>span{overflow-wrap:anywhere}
+.lib-group summary>small{color:#40685d;line-height:24px;min-width:25px;padding:0 7px;border-radius:18px;background:#ffffffbe;text-align:center}
+.lib-group summary svg{width:19px}
+.lib-group summary svg:last-child{margin-left:auto;transform:rotate(-90deg)}
+.lib-group[open] summary svg:last-child{transform:none}
+.lib-group .lib-entry:nth-child(2){border-top:none}
+.empty-list{padding:28px 0;color:#5b707a;border-top:1px solid #dedfd7}
+.library-footer{border-top:1px solid #dedfd7;padding:14px 0 0}
+.library-footer p{margin:0}
+.tag-links,#draftTags{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0}
+.tag-links .topic,.remove-tag{display:inline-flex;gap:6px;align-items:center;border-radius:19px;text-align:left;font-size:14px;line-height:1.3;min-height:33px;max-width:100%;overflow-wrap:anywhere;background:#e6efed;color:#235b53;padding:7px 13px;font-weight:550;touch-action:manipulation}
+.tag-links .topic:hover,.remove-tag:hover{background:#d7e7e3}
+.tag-links .topic svg,.remove-tag svg{width:16px;height:16px}
+.narrow .tag-links .topic,.remove-tag{min-height:38px}
+.narrow>.tag-links{margin:15px 0}
+#form>label:first-child{margin-top:0}
+.tag-editor{margin-top:16px}
+.tag-editor label{margin:0}
+.tag-editor .row small{font-weight:600;color:#416f63}
+#draftTags:empty{display:none}
+#draftTags:not(:empty){margin-bottom:11px}
+.remove-tag{padding-right:9px}
+.tag-entry{display:flex;gap:8px;align-items:stretch;margin:7px 0}
+.tag-entry input{min-width:0;flex:1;padding:11px 12px}
+.tag-entry input:disabled{background:#f4f4f0}
+.tag-entry button{padding:8px 15px;color:#a6431c;border-color:#ddb197}
+.tag-editor small{display:block}
+.tag-editor .wrong:not(:empty){margin-top:5px}
+#suggestTags:not(:empty){margin:13px 0}
+#suggestTags .tag-links{margin-top:6px}
+#suggestTags .suggestion{padding:7px 11px;border:1px solid #d7dfdf;background:#fff;color:#3a595f;font-weight:500}
+#suggestTags .suggestion:hover{background:#f5f8f6}
+.known-check{display:flex;align-items:center;gap:10px;font-weight:500}
+.known-check input{margin:0;width:18px!important;height:18px;accent-color:#ab4b24}
+@media(max-width:760px){
+ .lib-tools{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px 10px}
+ .lib-query{grid-column:1/-1}
+ .picker select{padding:0 24px 0 10px;height:45px}
+ .pick-control svg{right:7px}
+ .lib-open{padding-right:23px}
+ .lib-top b{font-size:17px}
+ .lib-open small{font-size:13px}
+ .lib-bar{margin-top:10px}
+ #statusFilter{width:100%;gap:0}
+ #statusFilter button{flex:auto;gap:6px;font-size:14px;padding:9px 3px;white-space:nowrap}
+ #statusFilter button span{font-size:12px;padding:0 5px}
+ #resetSlot{margin-left:auto}
+ .lib-group summary{padding:12px}
+ .tag-entry button{padding:7px 11px}
+ .tag-links .topic{min-height:36px}
+}
+@media(max-width:360px){
+ #statusFilter button{font-size:13px;gap:4px}
+ .library-title .btn{padding:9px 12px}
+ .tag-entry input{padding:10px 8px}
+ .tag-entry button{padding:6px 8px}
+ .lib-top .status{padding:4px 7px}
+}
+@media(max-width:374px){
+ .lib-tools{grid-template-columns:1fr;gap:9px}
+ .picker{display:grid;grid-template-columns:94px minmax(0,1fr);align-items:center}
+ .picker label{margin-bottom:0}
+}
+
+.vault{border:1px solid #cdded5;background:#edf4ef;border-radius:15px;overflow:hidden;margin-bottom:22px}
+.vault.attention,.alert-backup{background:#fff1df;border-color:#ecc797}
+#syncToggle{width:100%;text-align:left;justify-content:flex-start;padding:15px 18px;gap:14px;color:#244f44}
+#syncToggle>span:nth-child(2){flex:1;min-width:0}
+#syncToggle>span>b{display:block;font-size:16px}
+#syncToggle[aria-expanded=true]>svg{transform:rotate(180deg)}
+#syncToggle small{display:block;font-weight:400;color:#405960;line-height:1.5}
+#syncToggle .sync-status{font-size:13px;color:#2a6b55;font-weight:550}
+.attention #syncToggle,.attention #syncToggle .sync-status{color:#a44422}
+.sync-symbol{display:grid;place-items:center;flex:none;background:#fff9;width:44px;height:44px;border-radius:50%}
+.sync-symbol svg{width:26px;height:26px}
+.sync-content{padding:0 22px 5px;background:#fff;border-top:1px solid #d9e5dc;font-size:15px;line-height:1.52}
+.sync-section{padding:19px 0}
+.sync-section+.sync-section{border-top:1px solid #e6e4de}
+.sync-section p,.calendar-backup p{margin-top:7px}
+.sync-content p{overflow-wrap:anywhere}
+.sync-help,.sync-section small{font-size:14px;color:#506772}
+.sync-section small{display:block;margin-top:9px}
+.sync-section .identity,.sync-auto{display:flex;align-items:center;gap:7px;font-weight:600}
+.sync-section .identity{color:#287059}
+.sync-auto{padding:4px 0;margin:12px 0 0}
+.sync-auto input{margin:0;width:21px;height:21px;flex:none;accent-color:#34745f}
+.sync-actions,.alert-backup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sync-actions{margin-top:12px}
+.sync-actions button{min-height:46px}
+.sync-actions .btn{padding:10px 16px}
+.sync-content .sync-problem,.sync-info,.choose-copy,.setup-hint,.alert-backup{color:#803c20;background:#fff2e3;border-radius:12px;padding:12px 15px;margin-top:13px}
+.sync-info{color:#27644e;background:#e7f3ec}
+.sync-content .setup-hint{font-size:14px;color:#405963;background:#f4f4ef}
+.sync-section .versions{margin-top:10px}
+.version-btn{display:block;width:100%;border-top:1px solid #e0e5df;text-align:left;font-size:14px;overflow-wrap:anywhere;color:#385f64;border-radius:0}
+.alert-backup{margin-top:22px;padding:6px 14px 6px 17px;flex-wrap:nowrap;border:1px solid #ecc797;font-size:15px}
+.alert-backup>span{flex:1}
+.alert-backup button{flex-shrink:0}
+.alert-backup:empty,#backupAlert:empty{display:none}
+#fileConfirm{scroll-margin-top:22px}
+@media(max-width:600px){
+ .vault{margin-bottom:16px}
+ #syncToggle{padding:13px 12px;gap:9px}
+ #syncToggle small{font-size:13px}
+ .sync-symbol{height:32px;width:32px}
+ .sync-symbol svg{width:21px;height:21px}
+ .sync-content{padding:0 15px 3px}
+ .sync-section{padding:16px 0}
+ .sync-actions{display:grid;grid-template-columns:1fr;gap:3px}
+ .sync-actions .link{min-height:42px}
+ .alert-backup{font-size:14px;gap:6px}
+ .sync-auto{font-size:14px}
+}
+@media(max-width:370px){#syncToggle .sync-symbol{display:none}.sync-content{padding:0 12px}}
+
 </style>
 <header><nav id="nav"></nav></header><div id="warn"></div><main id="app"></main><script>
-const paths={book:'M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15M5 8l4 1m6 0 4-1',today:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4',lib:'M3 4v16M8 4v16m4-15 5-1 4 15-5 1z',bell:'M5 16q1-2 1-7a6 6 0 0 1 12 0q0 5 2 8H4zM10 20q2 3 4 0',plus:'M12 4v16M4 12h16',arrow:'M3 12h17m-6-6 6 6-6 6',back:'M21 12H4m6-6-6 6 6 6',review:'M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v5l3 2',check:'M4 12l5 5L20 6',next:'M9 6l6 6-6 6'}
+const paths={cloud:'M6 18H5a4 4 0 0 1 0-8 7 7 0 0 1 13.5-1A4.5 4.5 0 1 1 19 18h-1 M12 21V11 M8 15l4-4 4 4',file:'M5 3h10l4 4v14H5z M12 8v8m-3-3 3 3 3-3',label:'M3 3h8l10 10-8 8L3 11z M7 7h.01',search:'M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0a7.5 7.5 0 1 1 15 0',close:'M6 6l12 12M18 6 6 18',down:'M6 9l6 6 6-6',book:'M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15M5 8l4 1m6 0 4-1',today:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4',lib:'M3 4v16M8 4v16m4-15 5-1 4 15-5 1z',bell:'M5 16q1-2 1-7a6 6 0 0 1 12 0q0 5 2 8H4zM10 20q2 3 4 0',plus:'M12 4v16M4 12h16',arrow:'M3 12h17m-6-6 6 6-6 6',back:'M21 12H4m6-6-6 6 6 6',review:'M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v5l3 2',check:'M4 12l5 5L20 6',next:'M9 6l6 6-6 6'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),btn=(s,f,c='',title='')=>'<button type="button" class="'+c+'" onclick="'+f+'" '+(title?'aria-label="'+title+'" title="'+title+'"':'')+'>'+s+'</button>'
 const day=()=>new Date().toLocaleDateString('sv-SE'),words=s=>s.match(/[\p{L}\p{M}\p{N}]+(?:[-’'][\p{L}\p{M}\p{N}]+)*/gu)||[],fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d')
 let db={list:[{ref:'Thi Thiên 119:11',version:'BD2011',text:'Con đã giấu lời Ngài trong lòng con, Để con không phạm tội với Ngài.'}],time:'07:00'},page='home',v,mode,today=day(),selected
 const libraryKey='heartword:'+new URL('./',location.href).pathname
-try{db=JSON.parse(localStorage[libraryKey]||'null')||db}catch{}
-function save(){try{localStorage[libraryKey]=JSON.stringify(db)}catch{$('warn').textContent='Trình duyệt không thể lưu dữ liệu. Bạn sẽ mất các thay đổi khi đóng trang này.'}}
+function save(){return vault.persist()}
 function show(html,narrow=false){
  $('nav').innerHTML=btn(icon('book')+'Heartword','home()','brand')+[['today','Hôm nay','home'],['lib','Thư viện','library'],['bell','Nhắc học','remind']].map(([k,t,p])=>btn(icon(k)+'<span class="navtext">'+t+'</span>',p+'()',page===p?'active':'',t)).join('')+btn(icon('plus')+'<span class="navtext">Thêm câu</span>','edit(-1)','btn','Thêm câu hoặc đoạn Kinh Thánh')
  $('app').innerHTML=narrow?'<div class="narrow">'+html+'</div>':html;scrollTo(0,0)
 }
 const id=x=>db.list.indexOf(x),back=()=>'<div class="section">'+btn(icon('back')+' Quay lại',page+'()')+'</div>',badge=x=>'<span class="pill">'+esc(x.version)+'</span>'
 const knownDate='0001-01-01'
+const reviewRounds=2,learningRounds=3
+const roundCount=()=>mode?reviewRounds:learningRounds
 function plus(date,n){
  const d=new Date(date+'T12:00:00Z')
  d.setUTCDate(d.getUTCDate()+n)
@@ -120,39 +272,273 @@ function reviewPanel(){
  const x=pending[0]||completed[0]||extra
  const done=!pending.length&&completed.length
  const label=pending.length?pending.length+' câu đến hạn ôn':done?'Đã ôn xong':x?'Ôn thêm':'Ôn hằng ngày'
- const action=x?done?'Xem câu':x.retry?'Học lại':x.session?'Tiếp tục':'Bắt đầu ôn':'Thêm câu đã thuộc'
+ const action=x?done?'Xem câu':x.session?.step===4?'Tiếp tục · Lần '+x.session.round+'/'+reviewRounds:x.retry?'Học lại':x.session?'Tiếp tục':'Bắt đầu ôn':'Thêm câu đã thuộc'
  const info=x?dates(x):'Học một câu hôm nay để ngày mai ôn lại.'
  return '<section class="card review"><span class="medal">'+icon('review')+'</span><div><div class="tag">'+label+'</div><h3>'+(x?esc(x.ref):'Chưa có câu cần ôn')+'</h3><small>'+info+'</small></div>'+btn(action,x?(done?'detail':'start')+'('+id(x)+')':'edit(-1,true)','outline')+'</section>'+
- (all.length?'<details><summary>Lịch ôn tập · '+pending.length+' câu cần ôn</summary><p class="muted">Ôn lại sau 1 ngày và 5 ngày kể từ khi học xong, rồi cứ 10 ngày ôn một lần. Nếu bạn ôn sớm, lịch ôn vẫn giữ nguyên.</p>'+all.map(y=>btn(icon('review')+'<span><b>'+esc(y.ref)+'</b><small>'+dates(y)+'</small></span>'+icon('next'),'start('+id(y)+')','item')).join('')+'</details>':'')
+ (all.length?'<details><summary>Lịch ôn tập · '+pending.length+' câu cần ôn</summary><p class="muted">Mỗi lần ôn gồm '+reviewRounds+' lượt ở bước 100%. Ôn lại sau 1 ngày và 5 ngày kể từ khi học xong, rồi cứ 10 ngày ôn một lần. Nếu bạn ôn sớm, lịch ôn vẫn giữ nguyên.</p>'+all.map(y=>btn(icon('review')+'<span><b>'+esc(y.ref)+'</b><small>'+dates(y)+'</small></span>'+icon('next'),'start('+id(y)+')','item')).join('')+'</details>':'')
 }
 function rows(list){return list.map(x=>btn(icon('book')+'<span><b>'+esc(x.ref)+'</b><small class="clip">'+esc(x.version)+' · '+esc(x.text)+'</small>'+(x.learned?'<small>'+dates(x)+'</small>':'')+'</span><strong class="status '+(x.learned?'':'new')+'">'+(x.learned?'Đã thuộc':x.session?x.session.step*25+'%':'Mới')+'</strong>'+icon('next'),'detail('+id(x)+')','item')).join('')||'<p>Chưa có câu Kinh Thánh nào.</p>'}
 function home(){
  page='home';today=day()
  let a=db.list,L=a.find(x=>x.learned===today),R=a.find(x=>x.review===today),x=L||a.find(x=>!x.learned&&x.session)||a.find(x=>!x.learned),n=Number(!!L)+Number(!!R&&!dueNow().length)
- show('<div class="heading"><div class="tag">'+new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</div><div class="row"><h1>Học và ôn</h1><div class="progress"><div class="ring" style="--n:'+n*50+'%"></div>Đã xong '+n+'/2</div></div></div>'+
+ show('<div id="backupAlert">'+vault.notice()+'</div><div class="heading"><div class="tag">'+new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</div><div class="row"><h1>Học và ôn</h1><div class="progress"><div class="ring" style="--n:'+n*50+'%"></div>Đã xong '+n+'/2</div></div></div>'+
  '<section class="card hero"><div><div class="tag">'+icon(L?'check':'book')+(L?'Đã học hôm nay':'Câu Kinh Thánh mới')+'</div>'+(x?'<h2>'+esc(x.ref)+' '+badge(x)+'</h2><p class="verse">'+esc(x.text)+'</p>'+btn((L?'Xem câu':x.session?'Học tiếp':'Bắt đầu học')+icon('arrow'),(L?'detail':'start')+'('+id(x)+')','btn'):'<h2>Chọn phần Kinh Thánh tiếp theo</h2><br>'+btn('Thêm câu','edit(-1)','btn'))+'</div></section>'+
  reviewPanel()+
  '<div class="row section"><h3>Thư viện</h3>'+btn('Xem tất cả '+icon('next'),'library()','link')+'</div>'+rows([...a].reverse().slice(0,3)))
 }
-function library(){page='library';show('<div class="row heading"><h1>Thư viện</h1>'+btn('+ Thêm câu','edit(-1)','link')+'</div><input type=search placeholder="Tìm theo địa chỉ, nội dung hoặc bản dịch" aria-label="Tìm trong thư viện" oninput="filterList(this.value)"><div id="rows" class="section">'+rows(db.list)+'</div><p class="muted">Thư viện và tiến độ học được lưu trên trình duyệt này. Hãy sao lưu trước khi xóa dữ liệu trang web hoặc đổi thiết bị.</p>'+'<div class="backup-actions">'+btn('Sao lưu thư viện','backup()','outline')+btn('Khôi phục bản sao lưu','pickBackup()','link')+'<input hidden id="importBackup" type="file" accept=".json,application/json" aria-label="Chọn bản sao lưu Heartword" onchange="restore(this.files[0])"></div>')}
+// Display tags retain Vietnamese accents. Search tolerates missing tone marks.
+const tagLimit=5
+const cleanTag=t=>t.normalize('NFC').trim().replace(/^#+\s*/,'').replace(/\s+/gu,' ')
+const tagKey=t=>cleanTag(t).toLocaleLowerCase('vi')
+const tagOrder=new Intl.Collator('vi',{numeric:true,sensitivity:'accent'})
+function uniqueTags(names){
+ const byKey=new Map()
+ for(const item of names){
+   if(typeof item!=='string')continue
+   const label=cleanTag(item),key=tagKey(label)
+   if(label&&!byKey.has(key))byKey.set(key,label)
+ }
+ return [...byKey.values()]
+}
+function tagsOf(x){return Array.isArray(x.tags)?uniqueTags(x.tags).slice(0,tagLimit):[]}
+function catalog(){
+ const all=new Map()
+ for(const x of db.list){
+   for(const name of tagsOf(x)){
+     const key=tagKey(name)
+     if(!all.has(key))all.set(key,{key,name,count:0})
+     all.get(key).count++
+   }
+ }
+ return [...all.values()].sort((a,b)=>tagOrder.compare(a.name,b.name))
+}
+function tagLinks(tags){
+ if(!tags.length)return ''
+ return '<div class="tag-links">'+tags.map(t=>'<button type="button" class="topic" data-key="'+esc(tagKey(t))+'" onclick="openTag(this.dataset.key)" title="Xem các câu cùng thẻ">'+esc(t)+'</button>').join('')+'</div>'
+}
+const sorts=[['added','Thứ tự thêm'],['recent','Ngày học xong ↓'],['oldest','Ngày học xong ↑'],['status','Trạng thái'],['tags','Nhóm theo thẻ']]
+const view={q:'',status:'all',tag:'',sort:'added'}
+const sortKey=libraryKey+':sort'
+try{
+ const sort=localStorage[sortKey]
+ if(sorts.some(([id])=>id===sort))view.sort=sort
+}catch{}
+function resetFilters(){
+ Object.assign(view,{q:'',status:'all',tag:''})
+}
+function openTag(key){
+ resetFilters()
+ view.tag='t:'+key
+ library()
+}
+function chooseSort(order){
+ view.sort=order
+ try{localStorage[sortKey]=order}catch{}
+ filterList()
+}
+function picker(id,label,options,current,action){
+ return '<div class="picker"><label for="'+id+'">'+label+'</label><div class="pick-control"><select id="'+id+'" onchange="'+action+'">'+
+  options.map(([value,name])=>'<option value="'+esc(value)+'"'+(current===value?' selected':'')+'>'+esc(name)+'</option>').join('')+'</select>'+icon('down')+'</div></div>'
+}
+function library(){
+ page='library'
+ const list=catalog()
+ const tagOptions=[['','Tất cả thẻ'],...list.map(t=>['t:'+t.key,t.name]),['none','Chưa gắn thẻ']]
+ if(!tagOptions.some(([val])=>val===view.tag))view.tag=''
+ show('<div class="row heading library-title"><h1>Thư viện</h1>'+btn(icon('plus')+'Thêm câu','edit(-1)','btn')+'</div>'+
+  '<div id="backupArea"></div>'+
+  '<div class="lib-tools"><div class="lib-query">'+icon('search')+'<input id="query" type="search" placeholder="Tìm câu, bản dịch hoặc thẻ" aria-label="Tìm trong thư viện" value="'+esc(view.q)+'" oninput="filterList(this.value)"></div>'+
+  picker('librarySort','Sắp xếp',sorts,view.sort,'chooseSort(this.value)')+
+  picker('tagFilter','Lọc theo thẻ',tagOptions,view.tag,'view.tag=this.value;filterList()')+
+  '</div><div class="lib-bar"><div id="statusFilter" role="group" aria-label="Lọc theo trạng thái"></div><div id="resetSlot"></div></div>'+
+  '<div id="libraryNote"></div><div id="rows"></div>'+
+  '<div class="library-footer">'+
+  '<div class="backup-actions">'+btn('Sao lưu thư viện','backup()','outline')+btn('Khôi phục bản sao lưu','pickBackup()','link')+
+  '<input hidden id="importBackup" type="file" accept=".json,application/json" aria-label="Chọn bản sao lưu Heartword" onchange="restore(this.files[0])"></div></div>')
+ filterList()
+ vault.paint()
+}
 function pickBackup(){const el=$('importBackup');el.value='';el.click()}
-function filterList(q){
- const matches=db.list.filter(x=>fold(x.ref+' '+x.text+' '+x.version).includes(fold(q)))
- $('rows').innerHTML=q&&!matches.length?'<p>Không tìm thấy câu nào phù hợp.</p>':rows(matches)
+function chooseStatus(status){
+ view.status=status
+ filterList()
 }
+function libraryRow({x,index,tags}){
+ const status=x.learned?'Đã thuộc':x.session?'Đang học · '+x.session.step*25+'%':'Mới'
+ return '<article class="lib-entry">'+
+  btn('<span class="lib-top"><b>'+esc(x.ref)+'</b><strong class="status '+(x.learned?'':'new')+'">'+status+'</strong></span>'+
+   '<span class="clip">'+esc(x.version)+' · '+esc(x.text)+'</span>'+
+   (x.learned?'<small>'+esc(dates(x))+'</small>':'')+icon('next'),'detail('+index+')','lib-open')+
+  tagLinks(tags)+'</article>'
+}
+function renderGroup(name,items,isTag=false){
+ if(!items.length)return ''
+ return '<details class="lib-group" open><summary>'+(isTag?icon('label'):'')+'<span>'+esc(name)+'</span><small>'+items.length+'</small>'+icon('down')+'</summary>'+items.map(libraryRow).join('')+'</details>'
+}
+function libraryResults(list){
+ if(!list.length)return '<p class="empty-list">'+(db.list.length?'Không tìm thấy câu nào phù hợp.':'Chưa có câu Kinh Thánh nào.')+'</p>'
+ if(view.sort==='tags'){
+   const groups=new Map(),untagged=[]
+   for(const entry of list){
+     if(!entry.tags.length)untagged.push(entry)
+     for(const name of entry.tags){
+       const key=tagKey(name)
+       if(view.tag && view.tag!=='t:'+key)continue
+       if(!groups.has(key))groups.set(key,{name,items:[]})
+       groups.get(key).items.push(entry)
+     }
+   }
+   return [...groups.values()].sort((a,b)=>tagOrder.compare(a.name,b.name))
+     .map(g=>renderGroup(g.name,g.items,true)).join('')+renderGroup('Chưa gắn thẻ',untagged,true)
+ }
+ if(view.sort==='status'){
+   return renderGroup('Mới',list.filter(r=>!r.x.learned))+renderGroup('Đã thuộc',list.filter(r=>r.x.learned))
+ }
+ if(view.sort==='recent'||view.sort==='oldest'){
+   const dir=view.sort==='recent'?-1:1
+   // Items marked as previously memorized have no actual completion date.
+   const dated=list.filter(r=>r.x.learned&&r.x.learned!==knownDate)
+   const undated=list.filter(r=>!r.x.learned||r.x.learned===knownDate)
+   dated.sort((a,b)=>dir*a.x.learned.localeCompare(b.x.learned)||a.index-b.index)
+   return dated.map(libraryRow).join('')+renderGroup('Chưa có ngày học xong',undated)
+ }
+ return list.map(libraryRow).join('')
+}
+function filterList(q=view.q){
+ view.q=q
+ const term=fold(q.trim().replace(/^#/,'')).replace(/\s+/gu,' ')
+ const matches=db.list.map((x,index)=>({x,index,tags:tagsOf(x)})).filter(({x,tags})=>{
+   if(view.tag==='none'&&tags.length)return false
+   if(view.tag.startsWith('t:')&&!tags.some(t=>'t:'+tagKey(t)===view.tag))return false
+   return !term||[x.ref,x.text,x.version,...tags].some(t=>fold(t).replace(/\s+/gu,' ').includes(term))
+ })
+ const learned=matches.filter(({x})=>x.learned).length
+ const tabs=[['all','Tất cả',matches.length],['new','Mới',matches.length-learned],['learned','Đã thuộc',learned]]
+ $('statusFilter').innerHTML=tabs.map(([key,label,count])=>'<button type="button" data-status="'+key+'" aria-pressed="'+(view.status===key)+'" onclick="chooseStatus(this.dataset.status)">'+label+' <span>'+count+'</span></button>').join('')
+ $('resetSlot').innerHTML=view.q||view.tag||view.status!=='all'?btn('Xóa bộ lọc','resetFilters();library()','link'):''
+ const visible=matches.filter(({x})=>view.status==='all'||(view.status==='learned')===!!x.learned)
+ const note=view.sort==='tags'&&!view.tag?
+  visible.some(r=>r.tags.length>1)?'Câu có nhiều thẻ sẽ xuất hiện trong từng nhóm tương ứng.':
+  visible.length&&!visible.some(r=>r.tags.length)?'Mở một câu và chọn Chỉnh sửa để gắn thẻ.':''
+  :view.sort==='recent'?'Câu học xong gần nhất hiển thị trước.':view.sort==='oldest'?'Câu học xong lâu nhất hiển thị trước.':''
+ $('libraryNote').innerHTML=note?'<p class="muted">'+note+'</p>':''
+ $('rows').innerHTML=libraryResults(visible)
+}
+
 function download(data,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-function backup(){download(JSON.stringify(db),'heartword-'+day()+'.json','application/json')}
-async function restore(file){if(!file)return;try{let d=JSON.parse(await file.text());if(!/^[0-2][0-9]:[0-5][0-9]$/.test(d.time)||!d.list.every(x=>['ref','text','version'].every(k=>typeof x[k]==='string')&&words(x.text).length&&(!x.session||([0,1,2,3,4].includes(x.session.step)&&[1,2,3].includes(x.session.round)&&x.session.left.every(n=>Number.isInteger(n)&&n>=0&&n<words(x.text).length))))) throw Error();if(confirm('Thay toàn bộ thư viện hiện tại bằng '+d.list.length+' mục trong bản sao lưu?')){db=d;save();library()}}catch{alert('Vui lòng chọn tệp sao lưu của Heartword (.json).')}}
-function edit(i,known=false){v=db.list[i];show(back()+'<h2>'+(v?'Chỉnh sửa phần Kinh Thánh':'Thêm câu hoặc đoạn Kinh Thánh')+'</h2><form class="card" id="form" novalidate><label for="ref">Địa chỉ Kinh Thánh</label><input id="ref" required placeholder="Giăng 3:16–17"><label for="version">Bản dịch</label><input id="version" required><label for="text">Nội dung Kinh Thánh</label><textarea id="text" rows="6" required placeholder="Dán câu hoặc đoạn Kinh Thánh vào đây"></textarea>'+(v?'':'<label><input type="checkbox" style="width:auto" id="known" '+(known?'checked':'')+'> Tôi đã thuộc phần Kinh Thánh này</label>')+'<button class="btn wide">Lưu vào thư viện</button></form>',true)
- for(let k of ['ref','version','text'])$(k).value=v?.[k]??(k==='version'?db.version||'BD2011':'')
- $('form').onsubmit=e=>{e.preventDefault();let x={ref:$('ref').value.trim(),version:$('version').value.trim(),text:$('text').value}
- if(!x.ref||!x.version||!words(x.text).length)return alert('Vui lòng nhập địa chỉ, bản dịch và nội dung Kinh Thánh.')
- if(v&&v.text!==x.text){if(!confirm('Nếu sửa nội dung Kinh Thánh, bạn sẽ phải học lại phần này từ đầu. Bạn có muốn tiếp tục không?'))return;delete v.session;delete v.learned;delete v.review;delete v.nextDue;delete v.retry}
- if(v)Object.assign(v,x);else{if($('known').checked)x.learned='0001-01-01';db.list.push(x)}
- db.version=x.version;save();detail(v?i:db.list.length-1)}
+function backup(){vault.exportFile()}
+async function restore(file){if(file)await vault.restoreFile(file)}
+function tagEditor(){
+ return '<section class="tag-editor"><div class="row"><label for="tagInput">Thẻ</label><small id="tagCount" aria-live="polite"></small></div>'+
+   '<div id="draftTags"></div><div class="tag-entry"><input type="text" id="tagInput" autocomplete="off" enterkeyhint="done" placeholder="Đức tin, Cầu nguyện…" aria-describedby="tagHint tagMessage">'+
+   '<button type="button" id="addTag" class="outline">Thêm</button></div>'+
+   '<small id="tagHint">Nhấn Enter hoặc dấu phẩy để thêm từng thẻ.</small><small class="wrong" id="tagMessage" role="status"></small>'+
+   '<div id="suggestTags"></div></section>'
 }
+function setupTags(verse){
+ // Work on a copy. Opening the editor or going back never changes saved progress.
+ let draft=verse?tagsOf(verse):[]
+ const options=catalog().sort((a,b)=>b.count-a.count)
+ const input=$('tagInput'),message=$('tagMessage')
+ input.value=''
+ function suggest(){
+   const search=fold(cleanTag(input.value))
+   const found=draft.length===tagLimit||/[,;\n]/.test(search)?[]:options.filter(t=>!draft.some(d=>tagKey(d)===t.key)&&fold(t.name).includes(search)).slice(0,5)
+   $('suggestTags').innerHTML=found.length?'<small>Thẻ đã dùng</small><div class="tag-links">'+found.map(t=>'<button type="button" class="topic suggestion" data-suggest="'+esc(t.name)+'">'+icon('plus')+esc(t.name)+'</button>').join('')+'</div>':''
+ }
+ function paint(){
+   const full=draft.length===tagLimit
+   $('tagCount').textContent=draft.length+'/'+tagLimit
+   $('draftTags').innerHTML=draft.map((t,i)=>'<button type="button" class="topic remove-tag" data-remove="'+i+'" aria-label="Bỏ thẻ '+esc(t)+'">'+esc(t)+icon('close')+'</button>').join('')
+   input.disabled=full
+   $('addTag').disabled=full
+   input.placeholder=full?'Đã đủ '+tagLimit+' thẻ':'Đức tin, Cầu nguyện…'
+   $('tagHint').textContent=full?'Muốn thêm thẻ khác, hãy bỏ một thẻ đã chọn.':'Nhấn Enter hoặc dấu phẩy để thêm từng thẻ.'
+   suggest()
+ }
+ function collect(raw=input.value){
+   const names=uniqueTags(raw.split(/[,;\n]/)).map(t=>options.find(o=>o.key===tagKey(t))?.name||t)
+   const next=uniqueTags([...draft,...names])
+   if(next.length>tagLimit){
+     message.textContent='Mỗi câu chỉ có thể gắn tối đa '+tagLimit+' thẻ. Hãy bớt thẻ rồi thử lại.'
+     input.focus()
+     return false
+   }
+   message.textContent=names.length&&next.length===draft.length?'Thẻ này đã được chọn.':''
+   draft=next
+   input.value=''
+   paint()
+   return true
+ }
+ function add(raw){
+   if(collect(raw)&&!input.disabled)input.focus()
+ }
+ $('addTag').onclick=()=>add(input.value)
+ $('draftTags').onclick=e=>{
+   const button=e.target.closest('[data-remove]')
+   if(!button)return
+   draft.splice(Number(button.dataset.remove),1)
+   message.textContent='';paint();input.focus()
+ }
+ $('suggestTags').onclick=e=>{
+   const button=e.target.closest('[data-suggest]')
+   if(button)add(button.dataset.suggest)
+ }
+ input.onkeydown=e=>{
+   if(e.isComposing||e.keyCode===229)return
+   if(e.key==='Enter'||e.key===','||e.key===';'){
+     e.preventDefault()
+     add(input.value)
+   }
+ }
+ input.oninput=e=>{
+   if(e.isComposing)return
+   message.textContent=''
+   if(/[,;]\s*$/.test(input.value))add(input.value)
+   else suggest()
+ }
+ input.onpaste=e=>{
+   const text=e.clipboardData?.getData('text/plain')
+   if(!text||!/[\r\n,;]/.test(text))return
+   e.preventDefault()
+   const start=input.selectionStart,end=input.selectionEnd
+   const value=input.value.slice(0,start)+text.replace(/[\r\n]+/g,', ')+input.value.slice(end)
+   input.value=value
+   add(value)
+ }
+ paint()
+ return ()=>collect()?draft.slice():null
+}
+function edit(i,known=false){
+ v=db.list[i]
+ show(back()+'<h2>'+(v?'Chỉnh sửa phần Kinh Thánh':'Thêm câu hoặc đoạn Kinh Thánh')+'</h2>'+
+  '<form class="card" id="form" novalidate><label for="ref">Địa chỉ Kinh Thánh</label><input id="ref" required placeholder="Giăng 3:16–17">'+
+  '<label for="version">Bản dịch</label><input id="version" required>'+
+  '<label for="text">Nội dung Kinh Thánh</label><textarea id="text" rows="5" required placeholder="Dán câu hoặc đoạn Kinh Thánh vào đây"></textarea>'+
+  tagEditor()+(v?'':'<label class="known-check"><input type="checkbox" style="width:auto" id="known" '+(known?'checked':'')+'> Tôi đã thuộc phần Kinh Thánh này</label>')+
+  '<button type="submit" class="btn wide">Lưu vào thư viện</button></form>',true)
+ for(let k of ['ref','version','text'])$(k).value=v?.[k]??(k==='version'?db.version||'BD2011':'')
+ const originalText=$('text').value
+ const readTags=setupTags(v)
+ $('form').onsubmit=e=>{
+   e.preventDefault()
+   const x={ref:$('ref').value.trim(),version:$('version').value.trim(),text:$('text').value}
+   if(!x.ref||!x.version||!words(x.text).length)return alert('Vui lòng nhập địa chỉ, bản dịch và nội dung Kinh Thánh.')
+   x.tags=readTags()
+   if(!x.tags)return
+   if(v&&x.text===originalText)x.text=v.text
+   if(v&&v.text!==x.text){
+     if(!confirm('Nếu sửa nội dung Kinh Thánh, bạn sẽ phải học lại phần này từ đầu. Bạn có muốn tiếp tục không?'))return
+     delete v.session;delete v.learned;delete v.review;delete v.nextDue;delete v.retry
+   }
+   if(v)Object.assign(v,x)
+   else{if($('known').checked)x.learned=knownDate;db.list.push(x)}
+   db.version=x.version;save();detail(v?i:db.list.length-1)
+ }
+}
+
 function note(k,t){return '<label for="'+k+'">'+t+'</label><textarea id="'+k+'" oninput="v.'+k+'=this.value;save()">'+esc(v[k]||'')+'</textarea><small>Tự động lưu</small>'}
-function detail(i){v=db.list[i];show(back()+'<div class="row"><h2>'+esc(v.ref)+' '+badge(v)+'</h2>'+btn('Chỉnh sửa','edit('+i+')','link')+'</div>'+(v.learned?'<p class="muted">'+dates(v)+'</p>':'')+'<p class="verse">'+esc(v.text)+'</p>'+btn(v.learned?'Ôn lại':v.session?'Học tiếp':'Bắt đầu học','start('+i+')','btn wide')+note('notes','Những điều cần ghi nhớ')+note('prayer','Cầu nguyện theo Lời Chúa')+btn('Xóa khỏi thư viện','removeVerse()','link wide'),true)}
+function detail(i){v=db.list[i];show(back()+'<div class="row"><h2>'+esc(v.ref)+' '+badge(v)+'</h2>'+btn('Chỉnh sửa','edit('+i+')','link')+'</div>'+tagLinks(tagsOf(v))+(v.learned?'<p class="muted">'+dates(v)+'</p>':'')+'<p class="verse">'+esc(v.text)+'</p>'+btn(v.learned?'Ôn lại':v.session?'Học tiếp':'Bắt đầu học','start('+i+')','btn wide')+note('notes','Những điều cần ghi nhớ')+note('prayer','Cầu nguyện theo Lời Chúa')+btn('Xóa khỏi thư viện','removeVerse()','link wide'),true)}
 function removeVerse(){if(confirm('Bạn có muốn xóa phần Kinh Thánh này cùng với ghi chú và lời cầu nguyện không?')){db.list.splice(id(v),1);save();page==='library'?library():home()}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a}
 function start(i){v=db.list[i];mode=!!v.learned;if(!v.session)stage(mode&&!v.retry?4:0);else practice()}
@@ -171,7 +557,7 @@ function practice(){
    save()
  }
  selected=null
- const title=['Đọc và suy ngẫm','Điền từ còn thiếu','Điền từ còn thiếu','Gõ chữ cái đầu của từ còn thiếu',mode?'Ôn tập':'Nhớ lại toàn bộ · Lần '+s.round+'/3'][k]
+ const title=['Đọc và suy ngẫm','Điền từ còn thiếu','Điền từ còn thiếu','Gõ chữ cái đầu của từ còn thiếu',(mode?'Ôn tập':'Nhớ lại toàn bộ')+' · Lần '+s.round+'/'+roundCount()][k]
  show(back()+'<h2>'+esc(v.ref)+' '+badge(v)+'</h2><div class="steps">'+(v.retry?[0,1,2,4]:[0,1,2,3,4]).map(i=>(i?'<i></i>':'')+'<span class="'+(i<k?'done':i===k?'now':'')+'">'+(i<k?icon('check'):i*25+'%')+'</span>').join('')+'</div><div class="tag">'+title+'</div>'+(v.retry&&!k?'<p class="retry">Bạn chưa nhớ 3 từ được tô đỏ. Hãy đọc lại, điền từ ở bước 25% và 50%, rồi thử lại ở bước 100%.</p>':'')+
  (!k?'<p class="verse">'+(Array.isArray(s.red)?parts.map((p,j)=>j%2&&s.red.includes((j-1)/2)?'<span class="missed">'+esc(p)+'</span>':esc(p)).join(''):esc(v.text))+'</p>'+note('notes','Những điều cần ghi nhớ')+btn('Tiếp tục','stage(1)','btn wide'):
  '<div id="exercise"><p class="verse" id="passage"></p><div id="spacer"></div><section id="dock"><div class="tray"><div class="row"><span id="feedback" role="status"></span><small id="remaining"></small></div><div id="controls"></div></div></section></div>'),true)
@@ -282,20 +668,591 @@ function finishRound(){
  const missed=new Set(v.session.missed||[])
  const result=parts.map((p,j)=>j%2?recallWord(p,(j-1)/2,missed):esc(p)).join('')
  const summary=missed.size?'<p class="wrong">Bạn chưa nhớ '+missed.size+' từ được tô đỏ dưới đây.</p>':''
- const r=v.session.round,finished=mode||r===3
+ const r=v.session.round,total=roundCount(),finished=r>=total
  if(finished){
    if(mode)logReview(v);else{v.learned=day();v.nextDue=plus(v.learned,1)}
    delete v.session
  }else v.session={step:4,round:r+1,draft:'',initials:true,left:passage.map((_,i)=>i)}
  save()
- show(back()+'<div class="tag ok">'+icon('check')+(mode?'Đã ôn xong':'Đã hoàn thành lần '+r+'/3')+'</div><h2>'+esc(v.ref)+'</h2>'+summary+'<p class="verse ok">'+result+'</p>'+(finished?'<p>'+dates(v)+'</p>'+(mode&&dueNow().length?btn('Ôn câu tiếp theo · Còn '+dueNow().length+' câu','start('+id(dueNow()[0])+')','outline wide'):'')+note('prayer','Sau khi suy ngẫm Lời Chúa, bạn muốn thưa gì với Ngài?')+btn('Hoàn tất','home()','btn wide'):btn('Tiếp tục · Lần '+(r+1)+'/3','practice()','btn wide')),true)
+ const status=mode&&finished?'Đã ôn xong · '+total+'/'+total:'Đã hoàn thành lần '+r+'/'+total
+ show(back()+'<div class="tag ok">'+icon('check')+status+'</div><h2>'+esc(v.ref)+'</h2>'+summary+'<p class="verse ok">'+result+'</p>'+(finished?'<p>'+dates(v)+'</p>'+(mode&&dueNow().length?btn('Ôn câu tiếp theo · Còn '+dueNow().length+' câu','start('+id(dueNow()[0])+')','outline wide'):'')+note('prayer','Sau khi suy ngẫm Lời Chúa, bạn muốn thưa gì với Ngài?')+btn('Hoàn tất','home()','btn wide'):btn('Tiếp tục · Lần '+(r+1)+'/'+total,'practice()','btn wide')),true)
 }
-function remind(){page='remind';show('<div class="heading"><h1>Nhắc học hằng ngày</h1></div><div class="card"><p>Mỗi ngày, hãy ôn các câu đến hạn theo thứ tự và học một câu mới.</p><label for="time">Giờ nhắc học (giờ Việt Nam)</label><input id="time" type="time" value="'+esc(db.time)+'" onchange="if(this.value){db.time=this.value;save();links()}"><div id="links"></div><p class="muted">Chỉ cần thêm lịch nhắc một lần, rồi kiểm tra xem thông báo đã bật chưa. Để đổi giờ nhắc, hãy sửa sự kiện trong ứng dụng lịch.</p></div>',true);links()}
+function remind(){page='remind';show('<div class="heading"><h1>Nhắc học hằng ngày</h1></div><div class="card"><p>Mỗi ngày, hãy ôn các câu đến hạn theo thứ tự và học một câu mới.</p><label for="time">Giờ nhắc học (giờ Việt Nam)</label><input id="time" type="time" value="'+esc(db.time)+'" onchange="if(this.value){db.time=this.value;save();links()}"><div id="links"></div><p class="muted">Chỉ cần thêm lịch nhắc một lần, rồi kiểm tra xem thông báo đã bật chưa. Để đổi giờ nhắc, hãy sửa sự kiện trong ứng dụng lịch.</p></div>'+vault.calendarPanel(),true);links()}
 function links(){let t=new Date(),date=t.toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}),d=new Date(date+'T'+db.time+':00+07:00');if(d<t)d.setDate(d.getDate()+1)
  let fmt=x=>x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',from=fmt(d),to=fmt(new Date(+d+900000)),title='Heartword · Ôn bài và học một câu Kinh Thánh mới',url=new URL('./', location.href).href,q=new URLSearchParams({action:'TEMPLATE',text:title,dates:from+'/'+to,details:url,recur:'RRULE:FREQ=DAILY'})
  $('links').innerHTML='<a class="btn wide" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?'+q+'">Thêm vào Lịch Google</a>'+btn('Tải lịch nhắc (.ics)','calendarFile()','outline wide')
  window.calendarFile=()=>download(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Heartword//VI','BEGIN:VEVENT','UID:daily@'+location.hostname,'DTSTAMP:'+fmt(t),'DTSTART:'+from,'DTEND:'+to,'RRULE:FREQ=DAILY','SUMMARY:'+title,'DESCRIPTION:'+url,'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:Đến giờ học Kinh Thánh cùng Heartword','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n'),'Heartword.ics','text/calendar')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today!==day()&&document.querySelector('.hero'))home()})
+// Local data keep the original Heartword key and JSON format. Backup state is device-specific.
+const vault=(()=>{
+ const metaKey=libraryKey+':backup-v1',rescueKey=libraryKey+':before-restore'
+ const seed=JSON.stringify(db)
+ const stamp=ms=>new Date(ms).toLocaleDateString('sv-SE')
+ const format=ms=>ms?pretty(stamp(ms))+' · '+new Date(ms).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'Chưa có'
+ const fail=msg=>{throw new Error(msg)}
+ function validDate(d){return typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&plus(d,0)===d}
+ function decode(raw){
+   const d=JSON.parse(raw)
+   if(!d||typeof d!=='object'||Array.isArray(d)||typeof d.time!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(d.time)||!Array.isArray(d.list))throw Error()
+   if(d.version!=null&&typeof d.version!=='string')throw Error()
+   for(const x of d.list){
+     if(!x||!['ref','text','version'].every(k=>typeof x[k]==='string')||!words(x.text).length)throw Error()
+     for(const k of ['notes','prayer'])if(x[k]!=null&&typeof x[k]!=='string')throw Error()
+     for(const k of ['learned','nextDue','review'])if(x[k]!=null&&!validDate(x[k]))throw Error()
+     const s=x.session
+     if(s){
+       const len=words(x.text).length,indices=a=>Array.isArray(a)&&a.every(n=>Number.isInteger(n)&&n>=0&&n<len)&&new Set(a).size===a.length
+       if(![0,1,2,3,4].includes(s.step)||![1,2,3].includes(s.round)||!indices(s.left))throw Error()
+       if(s.errors!=null&&(!Number.isInteger(s.errors)||s.errors<0||s.errors>2))throw Error()
+       if(s.missed!=null&&!indices(s.missed)||s.red!=null&&!indices(s.red))throw Error()
+     }
+     if(x.tags!==undefined){
+       if(!Array.isArray(x.tags)||!x.tags.every(t=>typeof t==='string'))throw Error()
+       x.tags=uniqueTags(x.tags)
+       if(x.tags.length>tagLimit)throw Error()
+     }
+   }
+   return d
+ }
+ let meta={since:day(),auto:true},baseline=null,blocked=false,invalidLocal=false,stale=false,cachedRescue=false
+ let expanded=false,exportPending=null,note='',busy=false,problem='',pick=null,clockDay=day()
+ const warn=msg=>{$('warn').textContent=msg}
+ function storeMeta(){
+   try{localStorage[metaKey]=JSON.stringify(meta);return true}
+   catch{warn('Không thể lưu trạng thái sao lưu. Hãy kiểm tra dung lượng trình duyệt.');return false}
+ }
+ try{
+   baseline=localStorage[libraryKey]||null
+   if(baseline)db=decode(baseline)
+ }catch{
+   blocked=true
+   invalidLocal=baseline!==null
+   warn('Chưa đọc được dữ liệu đã lưu. Heartword tạm dừng ghi dữ liệu. Vào Thư viện để tải bản cũ hoặc khôi phục.')
+ }
+ try{
+   const cached=JSON.parse(localStorage[metaKey]||'null')
+   if(cached&&validDate(cached.since))Object.assign(meta,cached)
+   else storeMeta()
+   cachedRescue=!!localStorage[rescueKey]
+ }catch{warn('Trình duyệt chưa cho phép lưu trạng thái sao lưu.')}
+ const latest=()=>Math.max(meta.exported||0,meta.driveAt||0)
+ const dueDate=()=>plus(latest()?stamp(latest()):meta.since,30)
+ const overdue=()=>day()>=dueDate()
+ function checkUnchanged(){
+   if(stale)fail('Một thẻ trình duyệt khác đã cập nhật thư viện. Hãy tải lại trang.')
+   if((localStorage[libraryKey]||null)!==baseline){stale=true;fail('Thư viện đã thay đổi ở cửa sổ khác. Hãy tải lại trang.')}
+ }
+ function persist(){
+   if(blocked)return false
+   try{
+     checkUnchanged()
+     const raw=JSON.stringify(db)
+     if(raw===baseline)return true
+     localStorage[libraryKey]=raw
+     baseline=raw
+   }catch{
+     blocked=true
+     warn(stale?'Thư viện đã đổi ở cửa sổ khác. Hãy xuất bản đang mở nếu cần, rồi tải lại trang.':'Chưa lưu được thay đổi. Hãy tải tệp sao lưu trước khi đóng trang.')
+     stopAuto()
+     return false
+   }
+   meta.changed=Date.now()
+   if(meta.link)meta.dirty=true
+   storeMeta()
+   if(pick)pick=null
+   schedule()
+   return true
+ }
+ function protectAndInstall(next){
+   checkUnchanged()
+   const raw=JSON.stringify(next)
+   const old=blocked&&baseline?baseline:JSON.stringify(db)
+   if(old!==raw){
+     if(old!==seed){
+       try{localStorage[rescueKey]=old;cachedRescue=true}
+       catch{fail('Không đủ chỗ giữ bản cũ. Hãy sao lưu ra tệp và giải phóng dung lượng trước khi khôi phục.')}
+     }
+     try{localStorage[libraryKey]=raw}
+     catch{fail('Không đủ chỗ để khôi phục trên thiết bị này. Thư viện cũ vẫn được giữ.')}
+     baseline=raw
+   }
+   db=next;v=undefined;mode=false;blocked=false;invalidLocal=false;warn('');meta.changed=Date.now()
+   exportPending=null;pick=null;resetFilters()
+ }
+ function exportFile(){
+   const raw=blocked&&baseline&&!stale&&JSON.stringify(db)===seed?baseline:JSON.stringify(db)
+   try{
+     download(raw,'heartword-'+day()+'.json','application/json')
+     exportPending=Date.now();note='';expanded=true;paint()
+     $('fileConfirm')?.scrollIntoView?.({block:'center'})
+   }catch{note='Chưa tải được tệp. Vui lòng thử lại.';expanded=true;paint()}
+ }
+ function confirmExport(saved){
+   if(exportPending&&saved){
+     meta.exported=exportPending;storeMeta()
+     note='Đã ghi nhận bản sao lưu trên thiết bị.'
+   }else note='Chưa ghi nhận bản sao lưu mới.'
+   exportPending=null;paint()
+ }
+ function oldFile(){
+   try{if(!localStorage[rescueKey])throw Error()
+     download(localStorage[rescueKey],'heartword-truoc-khi-khoi-phuc-'+day()+'.json','application/json')
+   }catch{alert('Không thể tải thư viện trước khi khôi phục.')}
+ }
+ async function restoreFile(file){
+   if(busy){alert('Vui lòng đợi đồng bộ hoàn tất.');return}
+   const started=JSON.stringify(db)
+   try{
+     const d=decode(await file.text())
+     if(busy||started!==JSON.stringify(db))return alert('Thư viện vừa thay đổi. Vui lòng chọn lại tệp.')
+     if(!confirm('Thay toàn bộ thư viện hiện tại bằng '+d.list.length+' mục trong bản sao lưu?'+(meta.link?' Đồng bộ tự động sẽ tạm dừng.':'')))return
+     try{protectAndInstall(d)}catch(e){alert(e.message);return}
+     stopAuto()
+     if(meta.link){meta.dirty=true;meta.auto=false;meta.manualRestore=true}
+     storeMeta();expanded=true;note='Đã khôi phục từ tệp.'+(meta.link?' Chọn Đồng bộ ngay để kiểm tra bản trên Drive.':'')
+     problem='';library()
+   }catch{alert('Vui lòng chọn tệp sao lưu của Heartword (.json).')}
+   finally{if($('importBackup'))$('importBackup').value=''}
+ }
+ function calendarPanel(){
+   return '<section class="card calendar-backup"><h3>Nhắc sao lưu mỗi 30 ngày</h3><p>Heartword tự nhắc trong ứng dụng sau 30 ngày kể từ lần sao lưu gần nhất. Để nhận thông báo khi ứng dụng đóng, hãy thêm lịch nhắc một lần.</p>'+
+    '<button type="button" class="outline wide" onclick="vault.calendar()">Tải lịch nhắc sao lưu (.ics)</button><p class="muted">Lịch bắt đầu ngày '+pretty(overdue()?day():dueDate())+' và lặp lại mỗi 30 ngày. Lịch này không tự đổi khi bạn sao lưu sớm.</p></section>'
+ }
+ function calendar(){
+   const d=overdue()?day():dueDate(),now=new Date()
+   let start=new Date(d+'T09:00:00')
+   if(start<=now)start=new Date(now.getTime()+10*60000)
+   const utc=date=>date.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
+   const href=location.protocol==='https:'?new URL('./',location.href).href:'https://vnjamesontran-tech.github.io/heartword/'
+   download(['BEGIN:VCALENDAR','VERSION:2.0','CALSCALE:GREGORIAN','PRODID:-//Heartword//Sao luu//VI','BEGIN:VEVENT','UID:backup30@'+(location.hostname||'heartword.local'),'DTSTAMP:'+utc(now),'DTSTART:'+utc(start),'DTEND:'+utc(new Date(+start+5*60000)),'RRULE:FREQ=DAILY;INTERVAL=30','SUMMARY:Heartword · Sao lưu thư viện','URL:'+href,'DESCRIPTION:Mở Thư viện để sao lưu Heartword.','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:Đến lúc sao lưu Heartword','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n'),'Heartword-Sao-luu-30-ngay.ics','text/calendar')
+ }
+
+// Drive access is optional. Only an OAuth Web client ID is public. No tokens go in storage or backups.
+const builtInID=""
+const scope='https://www.googleapis.com/auth/drive.appdata'
+const googleApi='https://www.googleapis.com'
+const drivePath='/drive/v3/files'
+const fileName='heartword-library-v1.json'
+const fields='id,version,modifiedTime,appProperties'
+const validID=x=>/^\d+(?:-[a-z0-9_-]+)?\.apps\.googleusercontent\.com$/i.test(x)
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')
+let clientID='',ready='idle',account=null,token='',expires=0,expiryTimer,autoTimer,lastTry=0,history=[]
+let authTicket=0,authTimer,waiting=false,phase=''
+function connected(){return !!(account&&token&&expires>Date.now())}
+function sameAccount(){return connected()&&account.id===meta.link?.id&&meta.link?.client===clientID}
+function stopAuto(){clearTimeout(autoTimer)}
+function forget(){
+ stopAuto();clearTimeout(expiryTimer);clearTimeout(authTimer);authTicket++
+ account=null;token='';expires=0;waiting=false;pick=null;history=[]
+}
+function expired(){
+ forget()
+ problem='Phiên Google đã hết hạn. Kết nối lại để tiếp tục đồng bộ.'
+ paint()
+}
+function disconnect(){
+ if(busy)return
+ forget()
+ delete meta.link;delete meta.manualRestore;delete meta.dirty
+ meta.auto=false;meta.checkedAt=0;storeMeta()
+ problem='';note='Đã ngắt kết nối trên thiết bị này. Thư viện trên máy và dữ liệu trong Drive vẫn được giữ.'
+ paint()
+}
+function auto(on){
+ meta.auto=on;storeMeta()
+ if(on)schedule(1500)
+ else stopAuto()
+ paint()
+}
+function schedule(delay=10000){
+ stopAuto()
+ if(!meta.auto||!sameAccount()||blocked||stale||pick||meta.manualRestore)return
+ autoTimer=setTimeout(()=>sync('auto'),Math.max(delay,lastTry+30000-Date.now()))
+}
+function noticeUpdate(){
+ if(typeof document!=='undefined'&&document.querySelector('.hero'))$('backupAlert').innerHTML=notice()
+}
+async function prepare(){
+ if(ready==='loading'||ready==='yes')return
+ ready='loading';paint()
+ try{
+   const dev=['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+   if(location.protocol!=='https:'&&!(location.protocol==='http:'&&dev)){ready='local';return}
+   clientID=builtInID
+   if(!validID(clientID)){
+     const url=new URL('google-client-id.txt',location.href)
+     const r=await fetch(url,{credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout?.(14000)})
+     if(r.status===404){ready='setup';return}
+     if(!r.ok)throw Error()
+     clientID=(await r.text()).trim()
+     if(!validID(clientID)){ready='setup';return}
+   }
+   if(!window.google?.accounts?.oauth2)await new Promise((resolve,reject)=>{
+      const s=document.createElement('script')
+      const timer=setTimeout(()=>{s.remove();reject(Error())},18000)
+      s.async=true;s.src='https://accounts.google.com/gsi/client'
+      s.onload=()=>{clearTimeout(timer);resolve()}
+      s.onerror=()=>{clearTimeout(timer);s.remove();reject(Error())}
+      document.head.append(s)
+   })
+   if(!window.google?.accounts?.oauth2)throw Error()
+   ready='yes'
+ }catch{ready='error'}
+ finally{paint()}
+}
+function connect(){
+ if(busy||waiting||ready!=='yes')return
+ forget()
+ const ticket=++authTicket
+ waiting=true;note='';problem=''
+ function reject(msg){
+   if(ticket!==authTicket)return
+   forget();problem=msg;paint()
+ }
+ authTimer=setTimeout(()=>reject('Chưa nhận được xác nhận của Google. Hãy thử kết nối lại.'),120000)
+ try{
+   const c=window.google.accounts.oauth2.initTokenClient({
+     client_id:clientID,scope,include_granted_scopes:false,prompt:'select_account',
+     callback:r=>{
+       if(ticket!==authTicket)return
+       if(r.error||!r.access_token||!r.scope?.split(/\s+/).includes(scope)||!(Number(r.expires_in)>0)){
+         reject('Chưa cấp quyền cho Heartword. Thư viện trên máy vẫn được giữ.');return
+       }
+       clearTimeout(authTimer);waiting=false
+       token=r.access_token
+       const life=Math.max(1,Number(r.expires_in)-30)*1000
+       expires=Date.now()+life
+       expiryTimer=setTimeout(expired,life)
+       sync('connect')
+     },
+     error_callback:e=>reject(e.type==='popup_closed'?'Đã đóng cửa sổ đăng nhập.':'Không mở được cửa sổ Google. Hãy dùng Safari hoặc Chrome và cho phép cửa sổ bật lên.')
+   })
+   c.requestAccessToken()
+   paint()
+ }catch{reject('Không kết nối được Google. Vui lòng thử lại.')}
+}
+async function drive(path,opts={}){
+ if(!token||expires<=Date.now()){expired();fail(problem)}
+ const auth=authTicket
+ const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),35000)
+ try{
+   const r=await fetch(googleApi+path,{...opts,credentials:'omit',cache:'no-store',signal:abort.signal,headers:{Authorization:'Bearer '+token,...opts.headers}})
+   if(auth!==authTicket)fail('Phiên Google đã thay đổi. Vui lòng kết nối lại.')
+   if(r.status===401){expired();fail(problem)}
+   if(r.status===403)fail('Google Drive từ chối yêu cầu. Kiểm tra quyền, dung lượng Drive và việc bật Drive API.')
+   if(r.status===404)fail('Bản trên Drive đã thay đổi hoặc không còn. Hãy đồng bộ lại.')
+   if(r.status===429||r.status>=500)fail('Google Drive đang bận. Hãy thử lại sau.')
+   if(!r.ok)fail('Chưa đồng bộ được với Google Drive ('+r.status+').')
+   const out=await r.text()
+   if(auth!==authTicket)fail('Phiên Google đã thay đổi. Hãy kết nối lại.')
+   try{return JSON.parse(out)}catch{fail('Không đọc được dữ liệu trên Drive. Thư viện trên máy vẫn được giữ.')}
+ }finally{clearTimeout(timeout)}
+}
+const infoKey=f=>f?f.id+':'+f.version:''
+function verifyInfo(f){
+ if(!f||!f.id||!f.version||!Number.isFinite(Date.parse(f.modifiedTime)))fail('Drive chưa trả về thông tin bản sao lưu. Hãy thử lại.')
+ return f
+}
+async function driveFiles(){
+ const found=[]
+ let pageToken=''
+ do{
+   const params=new URLSearchParams({spaces:'appDataFolder',q:"trashed = false and name = '"+fileName+"'",orderBy:'modifiedTime desc',pageSize:'100',fields:'nextPageToken,incompleteSearch,files('+fields+')'})
+   if(pageToken)params.set('pageToken',pageToken)
+   const result=await drive(drivePath+'?'+params)
+   if(!Array.isArray(result.files)||result.incompleteSearch)fail('Chưa tải đủ các bản sao lưu. Vui lòng thử lại.')
+   found.push(...result.files.map(verifyInfo));pageToken=result.nextPageToken
+ }while(pageToken)
+ return found.sort((a,b)=>Date.parse(b.modifiedTime)-Date.parse(a.modifiedTime)||b.id.localeCompare(a.id))
+}
+async function fetchLibrary(file){
+ const data=await drive(drivePath+'/'+encodeURIComponent(file.id)+'?alt=media')
+ try{return decode(JSON.stringify(data))}catch{
+   fail('Bản trên Drive không hợp lệ. Hãy thử một bản khác. Dữ liệu trên máy chưa bị thay đổi.')
+ }
+}
+async function putLibrary(raw,files){
+ // Rotate two files per device. Never update the current newest file, or another device's file.
+ if(!meta.writer){meta.writer=uid();if(!storeMeta())fail('Không lưu được cài đặt đồng bộ.')}
+ const mine=files.filter(f=>f.appProperties?.writer===meta.writer)
+ const prior=mine.length>=2?mine[mine.length-1]:null
+ const info={name:fileName,mimeType:'application/json',appProperties:{writer:meta.writer,count:String(JSON.parse(raw).list.length)}}
+ if(!prior)info.parents=['appDataFolder']
+ const boundary='heartword_'+uid()
+ const body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n',JSON.stringify(info),'\r\n--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n',raw,'\r\n--'+boundary+'--\r\n'])
+ if(body.size>5000000)fail('Thư viện quá lớn để đồng bộ trong một lần. Hãy tải bản sao lưu JSON.')
+ const path='/upload'+drivePath+(prior?'/'+encodeURIComponent(prior.id):'')+'?uploadType=multipart&fields='+encodeURIComponent(fields)
+ return verifyInfo(await drive(path,{method:prior?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body}))
+}
+async function fingerprint(raw){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw))
+ return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')
+}
+function remember(head,hash,sent){
+ if(!connected())fail('Hãy kết nối lại với Google Drive.')
+ meta.link={client:clientID,id:account.id,remote:infoKey(head),hash}
+ meta.dirty=sent!==JSON.stringify(db)
+ meta.driveAt=Date.parse(head.modifiedTime);meta.checkedAt=Date.now()
+ delete meta.manualRestore
+ pick=null;problem='';storeMeta()
+}
+function syncError(err){
+ if(err instanceof TypeError||err.name==='AbortError'||err.name==='TimeoutError')return 'Chưa kết nối được Google Drive. Kiểm tra mạng rồi chọn Đồng bộ ngay.'
+ return err.message||'Chưa thể đồng bộ. Hãy thử lại.'
+}
+function isListScreen(){
+ return !!(document.querySelector('.hero')||document.querySelector('#backupArea'))
+}
+function writable(raw){
+ checkUnchanged()
+ if((blocked&&!invalidLocal)||raw!==JSON.stringify(db))fail('Thư viện đã thay đổi trong khi đồng bộ. Vui lòng kiểm tra lại.')
+}
+const deviceLabel=()=>account?.email||account?.name||'Tài khoản Google đã chọn'
+function ask(files,reason){
+ pick={head:infoKey(files[0]),raw:JSON.stringify(db),reason}
+ stopAuto();note=''
+}
+async function sync(kind='manual',sourceKey=''){
+ if(busy||waiting)return
+ if(kind==='auto'&&(!meta.auto||!sameAccount()||pick||meta.manualRestore||blocked||stale))return
+ if(!token||Date.now()>=expires){expired();return}
+ if(stale){problem='Thư viện đã đổi trong cửa sổ khác. Hãy tải lại trang.';paint();return}
+ if(blocked&&(!invalidLocal||JSON.stringify(db)!==seed||kind==='push')){
+   problem='Chưa thể đồng bộ khi bộ nhớ trình duyệt gặp lỗi. Hãy giữ bản sao ra tệp trước.';paint();return
+ }
+ if(kind==='auto'&&document.hidden)return
+ stopAuto();lastTry=Date.now()
+ const explicit=kind==='push'||kind==='pull'||kind==='history'
+ const proposal=pick,raw=JSON.stringify(db)
+ if(explicit){
+   if(kind!=='history'&&(!proposal||raw!==proposal.raw)){problem='Dữ liệu vừa thay đổi. Hãy chọn Đồng bộ ngay để kiểm tra lại.';pick=null;paint();return}
+   const details=kind==='push'?'Dùng thư viện trên máy ('+db.list.length+' mục) làm bản mới nhất trên Drive của '+deviceLabel()+'? Cả ghi chú và lời cầu nguyện sẽ được tải lên.':'Thay thư viện trên máy bằng bản từ Drive của '+deviceLabel()+'? Heartword sẽ giữ bản cũ trên máy để bạn có thể tải lại.'
+   if(!confirm(details))return
+ }
+ busy=true;phase='Đang kiểm tra Google Drive…';problem='';note='';paint()
+ const ticket=authTicket
+ try{
+   checkUnchanged()
+   if(!account){
+     const data=await drive('/drive/v3/about?fields=user(permissionId,emailAddress,displayName)')
+     if(!data.user?.permissionId)fail('Google chưa xác nhận tài khoản. Hãy chọn lại tài khoản.')
+     account={id:data.user.permissionId,email:data.user.emailAddress,name:data.user.displayName}
+   }
+   const bound=sameAccount()
+   const files=await driveFiles(),head=files[0],key=infoKey(head)
+   history=files
+   if(ticket!==authTicket)return
+   writable(raw)
+   if(invalidLocal&&!['history','pull'].includes(kind)){
+     if(!head)fail('Không tìm thấy bản trên Drive. Kiểm tra lại tài khoản hoặc chọn Khôi phục từ tệp.')
+     ask(files,'Chưa đọc được dữ liệu trên máy. Bạn có thể khôi phục bản từ Drive. Heartword sẽ giữ bản cũ để bạn tải về.')
+     return
+   }
+   if(explicit&&kind!=='history'&&key!==proposal.head){
+     ask(files,'Drive vừa thay đổi. Hãy kiểm tra lại trước khi chọn.');return
+   }
+   if(kind==='history'||kind==='pull'){
+     const source=kind==='history'?files.find(f=>infoKey(f)===sourceKey):head
+     if(!source)fail('Bản này đã thay đổi. Hãy chọn lại bản sao lưu.')
+     const next=await fetchLibrary(source),serialized=JSON.stringify(next),hash=await fingerprint(serialized)
+     const check=await driveFiles()
+     if(infoKey(check[0])!==key||!check.some(f=>infoKey(f)===infoKey(source)))fail('Bản trên Drive vừa thay đổi. Hãy đồng bộ lại.')
+     writable(raw)
+     if(!isListScreen())fail('Hãy quay lại Thư viện để khôi phục.')
+     protectAndInstall(next)
+     if(infoKey(source)===key)remember(head,hash,serialized)
+     else{
+       meta.auto=false;meta.manualRestore=true;meta.dirty=true;meta.driveAt=Date.parse(source.modifiedTime);delete meta.link
+       storeMeta()
+     }
+     note=infoKey(source)===key?'Đã khôi phục thư viện từ Google Drive.':'Đã lấy bản cũ. Chọn Đồng bộ ngay nếu muốn dùng bản này trên Drive.'
+     library();return
+   }
+   const hash=await fingerprint(raw)
+   writable(raw)
+   if(kind!=='push'){
+     if(!bound||meta.manualRestore||!head){
+       if(kind==='auto'&&!head){ask(files,'Không tìm thấy bản trên Drive. Hãy kiểm tra tài khoản trước khi lưu lại.');return}
+       ask(files,!bound&&meta.link?'Tài khoản đã thay đổi. Hãy kiểm tra kỹ trước khi chuyển dữ liệu.':
+        head?'Đã tìm thấy thư viện trên Drive. Hãy chọn bản muốn dùng.':'Chưa có bản sao lưu trên Drive này. Nếu bạn đang đổi máy, hãy kiểm tra đúng tài khoản Google.')
+       return
+     }
+     const localChanged=hash!==meta.link.hash,remoteChanged=key!==meta.link.remote
+     if(remoteChanged){
+       const next=await fetchLibrary(head),serialized=JSON.stringify(next)
+       writable(raw)
+       if(serialized===raw){
+         remember(head,hash,raw);note='Thư viện đã đồng bộ.';return
+       }
+       if(localChanged||!isListScreen()||!next.list.length||Date.parse(head.modifiedTime)<meta.driveAt){
+         ask(files,localChanged?'Cả máy này và Drive đều có thay đổi. Chọn bản cần giữ. Bạn có thể tải bản trên máy trước.':'Có một bản khác trên Drive. Hãy chọn bản cần giữ.');return
+       }
+       const newHash=await fingerprint(serialized)
+       const check=await driveFiles()
+       writable(raw)
+       if(key!==infoKey(check[0])||!isListScreen()){ask(check,'Thư viện vừa thay đổi. Hãy kiểm tra lại.');return}
+       protectAndInstall(next);remember(head,newHash,serialized);note='Đã cập nhật từ Google Drive.'
+       if(document.querySelector('#backupArea'))library();else home()
+       return
+     }
+     if(!localChanged&&!overdue()){
+       remember(head,hash,raw);note='Thư viện đã đồng bộ.';return
+     }
+     if(!db.list.length||raw===seed){
+       ask(files,'Thư viện trên máy trống hoặc chỉ có câu mẫu. Hãy kiểm tra bản trên Drive.');return
+     }
+   }
+   if(!db.list.length&&head)fail('Thư viện trống. Heartword sẽ giữ nguyên dữ liệu trên Drive.')
+   if(head&&raw===seed)fail('Chỉ có câu mẫu trên máy. Hãy khôi phục từ Drive trước.')
+   phase='Đang lưu vào Google Drive…';paint()
+   const before=await driveFiles()
+   writable(raw)
+   if(infoKey(before[0])!==key){history=before;ask(before,'Drive vừa thay đổi. Hãy chọn lại bản cần giữ.');return}
+   const saved=await putLibrary(raw,before)
+   const verified=await fetchLibrary(saved)
+   if(JSON.stringify(verified)!==raw)fail('Chưa xác minh được bản sao trên Drive. Vui lòng đồng bộ lại.')
+   const after=await driveFiles()
+   history=after
+   if(infoKey(after[0])!==infoKey(saved)){
+     ask(after,'Một thiết bị khác vừa đồng bộ. Hãy kiểm tra các bản trên Drive.');return
+   }
+   checkUnchanged()
+   remember(saved,hash,raw)
+   note=meta.dirty?'Đã lưu một bản. Máy vẫn còn thay đổi mới.':'Đã sao lưu lên Google Drive.'
+ }catch(e){
+   if(!account)forget()
+   problem=syncError(e)
+ }finally{
+   busy=false;phase=''
+   if(meta.dirty&&!problem&&!pick)schedule()
+   paint()
+ }
+}
+
+function notice(){
+ let msg=''
+ if(overdue())msg='Đã đến lúc sao lưu thư viện.'
+ else if(pick)msg='Hãy chọn bản thư viện cần đồng bộ.'
+ else if(problem&&meta.link)msg=problem
+ else if(meta.link&&meta.dirty&&!connected())msg='Có thay đổi chưa lưu lên Drive. Hãy kết nối lại.'
+ else if(blocked)msg='Hãy sao lưu dữ liệu trên thiết bị này.'
+ return msg?'<aside class="alert-backup">'+icon('cloud')+'<span>'+esc(msg)+'</span>'+btn('Sao lưu','vault.open()','link')+'</aside>':''
+}
+function badgeText(){
+ if(busy)return phase
+ if(pick)return 'Cần chọn bản thư viện'
+ if(overdue())return 'Đến hạn sao lưu'
+ if(problem)return 'Kiểm tra kết nối Drive'
+ if(meta.link&&meta.dirty)return 'Chưa đồng bộ thay đổi mới'
+ if(meta.link&&!connected())return 'Kết nối lại để đồng bộ với Drive'
+ if(connected()&&sameAccount())return 'Đã kết nối Google Drive'
+ return latest()?'Nhắc lại ngày '+pretty(dueDate()):'Nhắc sao lưu ngày '+pretty(dueDate())
+}
+function dateLine(){
+ return latest()?'Sao lưu gần nhất · '+format(latest()):'Chưa ghi nhận bản sao lưu'
+}
+function settingsText(){
+ if(ready==='local')return 'Hãy mở Heartword trên trang web HTTPS để kết nối Google Drive.'
+ if(ready==='setup')return 'Chủ ứng dụng chưa thiết lập Google Drive. Bạn vẫn có thể lưu và khôi phục bằng tệp JSON.'
+ if(ready==='error')return 'Không tải được Google. Hãy kiểm tra kết nối mạng hoặc thử lại trên trình duyệt khác.'
+ return 'Đang chuẩn bị kết nối…'
+}
+function fileDetails(f){
+ const n=Number(f.appProperties?.count)
+ return (Number.isSafeInteger(n)&&n>=0?n+' mục · ':'')+format(Date.parse(f.modifiedTime))
+}
+function cloudPanel(){
+ const lock=busy||waiting
+ const action=(text,code,style='outline')=>'<button type="button" class="'+style+'" onclick="'+code+'" '+(lock?'disabled':'')+'>'+text+'</button>'
+ let html='<section class="sync-section"><h3>Google Drive</h3>'
+ if(connected()){
+   html+='<p class="identity">'+icon('check')+esc(deviceLabel())+'</p>'
+ }else{
+   html+='<p>Kết nối tài khoản của bạn để chuyển thư viện sang máy khác. Heartword chỉ dùng thư mục riêng của ứng dụng trên Drive.</p>'
+ }
+ html+='<p class="sync-help">Bản sao gồm các câu Kinh Thánh, thẻ, tiến độ, lịch ôn, ghi chú và lời cầu nguyện. Chỉ kết nối trên thiết bị cá nhân.</p>'
+ if(ready!=='yes'){
+   html+='<p class="setup-hint">'+settingsText()+'</p>'
+   if(['error','setup'].includes(ready))html+=action('Thử lại','vault.prepare()','link')
+ }else if(!connected()){
+   html+='<div class="sync-actions">'+action(waiting?'Đang chờ Google…':meta.link?'Kết nối lại Google Drive':'Kết nối Google Drive','vault.connect()','btn')+
+   (waiting?btn('Hủy','vault.disconnectLogin()','link'):'')+'</div>'
+ }
+ if(meta.driveAt)html+='<p class="sync-help">Lần sao lưu Drive đã ghi nhận · '+format(meta.driveAt)+'</p>'
+ if(connected()&&sameAccount()&&meta.checkedAt)html+='<p class="sync-help">Đã kiểm tra · '+format(meta.checkedAt)+'</p>'
+ if(busy)html+='<p class="sync-info">'+phase+'</p>'
+ if(problem)html+='<p class="sync-problem" role="alert">'+esc(problem)+'</p>'
+ if(connected()){
+   if(pick&&!busy){
+     const head=history[0]
+     html+='<div class="choose-copy"><b>'+esc(pick.reason)+'</b>'+
+       (invalidLocal?'':'<p>Trên máy · '+db.list.length+' mục'+(meta.changed?' · '+format(meta.changed):'')+'</p>')+
+       (head?'<p>Trên Drive · '+fileDetails(head)+'</p>':'')+
+       '<div class="sync-actions">'+
+       (head?action('Khôi phục từ Drive',"vault.sync('pull')",'btn'):'')+
+       (db.list.length&&(!head||JSON.stringify(db)!==seed)?action(head?'Dùng bản trên máy':'Sao lưu lên Drive',"vault.sync('push')",head?'outline':'btn'):'')+
+       '</div><small>Chọn một bản sẽ thay thế dữ liệu ở phía còn lại. Bạn có thể tải tệp dự phòng bên dưới.</small></div>'
+   }
+   html+='<div class="sync-actions">'+action('Đồng bộ ngay','vault.sync()','outline')+action('Ngắt kết nối','vault.disconnect()','link')+'</div>'
+   html+='<label class="sync-auto"><input type="checkbox" onchange="vault.auto(this.checked)" '+(meta.auto?'checked ':'')+(busy?'disabled':'')+'>Tự động đồng bộ khi đang kết nối</label>'+
+     '<p class="sync-help">Giữ ứng dụng mở để lưu thay đổi. Sau khi tải lại trang hoặc hết phiên Google, hãy kết nối lại. Trước khi đổi máy, chọn Đồng bộ ngay và chờ xác nhận.</p>'
+   if(history.length)html+='<details class="versions"><summary>Các bản trên Drive ('+history.length+')</summary><p class="sync-help">Mỗi trình duyệt giữ tối đa hai bản gần nhất. Chọn một bản để khôi phục.</p>'+
+     history.map((f,i)=>action(fileDetails(f)+(i===0?' · Mới nhất':''),'vault.history('+i+')','version-btn')).join('')+'</details>'
+ }else if(meta.link&&!waiting&&!busy)html+=action('Quên kết nối trên máy này','vault.disconnect()','link')
+ return html+'</section>'
+}
+function filePanel(){
+ return '<section class="sync-section"><h3>Lưu bằng tệp JSON</h3><p>Giữ tệp trong thư mục cá nhân. Hãy dùng tệp này khi đổi thiết bị hoặc xóa dữ liệu trình duyệt.</p>'+
+  (meta.exported?'<p class="sync-help">Đã lưu tệp · '+format(meta.exported)+'</p>':'')+
+  '<div class="sync-actions">'+btn('Tải bản sao lưu','backup()','outline')+btn('Khôi phục từ tệp','pickBackup()','link')+'</div>'+
+  (exportPending?'<div id="fileConfirm" class="choose-copy"><b>Bạn đã lưu tệp vào máy chưa?</b><p>Kiểm tra thư mục Tải về trước khi xác nhận.</p><div class="sync-actions">'+btn('Đã lưu tệp','vault.confirmExport(true)','btn')+btn('Chưa lưu','vault.confirmExport(false)','link')+'</div></div>':'')+
+  (cachedRescue?btn('Tải bản trước khi khôi phục','vault.oldFile()','link'):'')+
+  '</section><section class="sync-section"><h3>Nhắc sao lưu</h3><p>'+(overdue()?'Đã đến hạn sao lưu.':'Lần nhắc tiếp theo vào ngày '+pretty(dueDate())+'.')+' Heartword sẽ nhắc sau 30 ngày kể từ bản sao lưu gần nhất.</p>'+btn('Thêm lời nhắc vào lịch','remind()','link')+'</section>'
+}
+function paint(){
+ noticeUpdate()
+ const el=$('backupArea')
+ if(!el)return
+ const attention=overdue()||!!problem||!!pick||blocked
+ el.innerHTML='<section class="vault'+(attention?' attention':'')+'">'+
+   '<button type="button" id="syncToggle" aria-expanded="'+expanded+'" aria-controls="backupOptions" onclick="vault.toggle()">'+
+   '<span class="sync-symbol">'+icon('cloud')+'</span><span><b>Sao lưu &amp; đồng bộ</b><small>'+dateLine()+'</small><small class="sync-status">'+badgeText()+'</small></span>'+icon('down')+'</button>'+
+   '<div id="backupOptions" '+(expanded?'':'hidden')+'>'+
+   (expanded?'<div class="sync-content">'+(note?'<p class="sync-info" role="status">'+esc(note)+'</p>':'')+cloudPanel()+filePanel()+'</div>':'')+'</div></section>'
+ if(expanded&&ready==='idle')prepare()
+}
+function toggle(){expanded=!expanded;paint()}
+function open(){expanded=true;library()}
+function disconnectLogin(){forget();problem='';paint()}
+function restoreVersion(i){
+ const file=history[i]
+ if(!file)return
+ return sync('history',infoKey(file))
+}
+function tick(force=false){
+ if(document.hidden)return
+ if(clockDay!==day()){clockDay=day();paint()}
+ if(token&&expires<=Date.now())expired()
+ if(force&&connected()&&meta.auto&&!pick&&!busy&&!meta.manualRestore&&!stale&&Date.now()-lastTry>15000)sync('auto')
+}
+window.addEventListener('storage',ev=>{
+ if(ev.key===metaKey&&!busy){
+   try{const updated=JSON.parse(ev.newValue)
+     if(updated&&updated.since){meta=updated;paint()}
+   }catch{}
+ }
+ if((ev.key===libraryKey||ev.key===null)&&ev.newValue!==baseline){
+   stale=true;stopAuto()
+   warn('Thư viện đã thay đổi trong cửa sổ khác. Vui lòng tải lại trang trước khi tiếp tục.')
+ }
+})
+window.addEventListener('online',()=>tick(true))
+window.addEventListener('pageshow',()=>tick(true))
+document.addEventListener('visibilitychange',()=>tick(true))
+if(typeof setInterval==='function')setInterval(()=>tick(true),90000)
+return {persist,exportFile,confirmExport,restoreFile,oldFile,notice,calendarPanel,calendar,paint,open,toggle,prepare,connect,auto,sync,disconnect,disconnectLogin,history:restoreVersion}
+})()
+
 home()
 
 </script></html>
