@@ -313,6 +313,8 @@ body:has(#phone) header,.narrow:has(#phone)>.steps,.narrow:has(#phone)>.tag{disp
  .preview-head b{font-size:15px}
 }
 
+
+.review-credit{margin-top:12px;padding:12px 15px;background:#e6f0e9;color:#205c47;border-radius:12px;font:500 15px/1.55 system-ui,sans-serif}
 </style>
 <header><nav id="nav"></nav></header><div id="warn"></div><main id="app"></main><script>
 const paths={one:'M5 4h14v16H5z M9 9h6 M9 13h4',multi:'M7 3h13v15H7z M4 6v15h13 M10 7h7 M10 10.5h7 M10 14h4',pen:'M4 16L16 4l4 4L8 20l-5 1z M14 6l4 4',chain:'M9 15l6-6 M11 6l2-2a5 5 0 0 1 7 7l-3 3 M13 18l-2 2a5 5 0 0 1-7-7l3-3',cloud:'M6 18H5a4 4 0 0 1 0-8 7 7 0 0 1 13.5-1A4.5 4.5 0 1 1 19 18h-1 M12 21V11 M8 15l4-4 4 4',file:'M5 3h10l4 4v14H5z M12 8v8m-3-3 3 3 3-3',label:'M3 3h8l10 10-8 8L3 11z M7 7h.01',search:'M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0a7.5 7.5 0 1 1 15 0',close:'M6 6l12 12M18 6 6 18',down:'M6 9l6 6 6-6',book:'M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15M5 8l4 1m6 0 4-1',today:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4',lib:'M3 4v16M8 4v16m4-15 5-1 4 15-5 1z',
@@ -320,7 +322,7 @@ plus:'M12 4v16M4 12h16',arrow:'M3 12h17m-6-6 6 6-6 6',back:'M21 12H4m6-6-6 6 6 6
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),btn=(s,f,c='',title='')=>'<button type="button" class="'+c+'" onclick="'+f+'" '+(title?'aria-label="'+title+'" title="'+title+'"':'')+'>'+s+'</button>'
 const day=()=>new Date().toLocaleDateString('sv-SE'),words=s=>s.match(/[\p{L}\p{M}\p{N}]+(?:[-’'][\p{L}\p{M}\p{N}]+)*/gu)||[],fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d')
-let db={list:[{ref:'Thi Thiên 119:11',version:'BD2011',text:'Con đã giấu lời Ngài trong lòng con, Để con không phạm tội với Ngài.'}],time:'07:00'},page='home',v,mode,today=day(),selected
+let db={"list":[{"ref":"Thi Thiên 119:11","version":"2010","text":"Con giấu lời Chúa trong lòng con Để con không phạm tội cùng Chúa."},{"ref":"Hê-bơ-rơ 12:1-2","version":"2010","text":"Cho nên, vì chúng ta được nhiều người chứng kiến vây quanh như đám mây rất lớn, chúng ta cũng nên vứt bỏ mọi gánh nặng và tội lỗi dễ vấn vương mà kiên trì theo đuổi cuộc đua đã bày ra cho chúng ta.\nHãy nhìn xem Đức Chúa Jêsus, Đấng khởi nguyên và hoàn tất của đức tin, là Đấng vì niềm vui đặt trước mặt mình, vui chịu thập tự giá, khinh điều sỉ nhục, và hiện đang ngồi bên phải ngai Đức Chúa Trời.","sequence":{"lines":[{"num":"1","text":"Cho nên, vì chúng ta được nhiều người chứng kiến vây quanh như đám mây rất lớn, chúng ta cũng nên vứt bỏ mọi gánh nặng và tội lỗi dễ vấn vương mà kiên trì theo đuổi cuộc đua đã bày ra cho chúng ta."},{"num":"2","text":"Hãy nhìn xem Đức Chúa Jêsus, Đấng khởi nguyên và hoàn tất của đức tin, là Đấng vì niềm vui đặt trước mặt mình, vui chịu thập tự giá, khinh điều sỉ nhục, và hiện đang ngồi bên phải ngai Đức Chúa Trời."}],"done":0}},{"ref":"2 Ti-mô-thê 3:14-17","version":"2010","text":"Về phần con, hãy giữ vững những gì con đã học và tin quyết, vì con biết mình đã học những điều đó với ai,\nvà từ thuở ấu thơ con đã biết Kinh Thánh vốn có thể khiến con khôn ngoan để được cứu bởi đức tin trong Đấng Christ Jêsus.\nCả Kinh Thánh đều được Đức Chúa Trời cảm thúc, có ích cho sự dạy dỗ, khiển trách, sửa trị và huấn luyện trong sự công chính,\nđể người của Đức Chúa Trời được toàn vẹn và sẵn sàng cho mọi việc lành.","sequence":{"lines":[{"num":"14","text":"Về phần con, hãy giữ vững những gì con đã học và tin quyết, vì con biết mình đã học những điều đó với ai,"},{"num":"15","text":"và từ thuở ấu thơ con đã biết Kinh Thánh vốn có thể khiến con khôn ngoan để được cứu bởi đức tin trong Đấng Christ Jêsus."},{"num":"16","text":"Cả Kinh Thánh đều được Đức Chúa Trời cảm thúc, có ích cho sự dạy dỗ, khiển trách, sửa trị và huấn luyện trong sự công chính,"},{"num":"17","text":"để người của Đức Chúa Trời được toàn vẹn và sẵn sàng cho mọi việc lành."}],"done":0}},{"ref":"1 Cô-rinh-tô 1:18-19","version":"2010","text":"Vì sứ điệp của thập tự giá đối với những người hư mất là điên rồ; nhưng với chúng ta, những người được cứu chuộc, thì đó là quyền năng của Đức Chúa Trời.\nBởi có lời chép: “Ta sẽ triệt hạ sự khôn ngoan của người khôn ngoan, Tiêu trừ sự thông thái của người thông thái.”","sequence":{"lines":[{"num":"18","text":"Vì sứ điệp của thập tự giá đối với những người hư mất là điên rồ; nhưng với chúng ta, những người được cứu chuộc, thì đó là quyền năng của Đức Chúa Trời."},{"num":"19","text":"Bởi có lời chép: “Ta sẽ triệt hạ sự khôn ngoan của người khôn ngoan, Tiêu trừ sự thông thái của người thông thái.”"}],"done":0}},{"ref":"Ê-sai 42:8","version":"2010","text":"“Ta là Đức Giê-hô-va, đó chính là danh Ta. Ta không nhường vinh quang Ta cho ai khác, Cũng không nhường sự ca ngợi Ta cho các tượng thần!”"}],"time":"07:00","version":"2010"},page='home',v,mode,today=day(),selected
 const libraryKey='heartword:'+new URL('./',location.href).pathname
 function save(){return vault.persist()}
 function show(html,narrow=false){
@@ -348,13 +350,20 @@ function due(x){
 }
 function logReview(x){
  const now=day(),scheduled=due(x)
- if(!x.nextDue)x.nextDue=scheduled
- if(scheduled<=now){
+ // Only completed reviews reach this function. Give one early-review credit per local date.
+ const early=now<scheduled
+ if(early){
+   x.nextDue=x.review===now?scheduled:plus(scheduled,1)
+ }else{
    const fifth=x.learned===knownDate?null:plus(x.learned,5)
    x.nextDue=fifth&&now<fifth?fifth:plus(now,10)
  }
  x.review=now
  delete x.retry
+ if(!early)return ''
+ return '<p class="review-credit" role="status">'+(scheduled===x.nextDue?
+   'Hôm nay bạn đã ôn mục này. Lịch ôn không đổi.':
+   'Bạn đã ôn sớm. Lần ôn tiếp theo được dời từ '+pretty(scheduled)+' sang '+pretty(x.nextDue)+'.')+'</p>' 
 }
 function dates(x){
  return (x.learned===knownDate?'Đã thuộc từ trước':'Học xong ngày '+pretty(x.learned))+' · '+(x.retry?'Cần học lại':'Ôn ngày '+pretty(due(x)))
@@ -426,20 +435,20 @@ function reviewPanel(){
  const action=x?done?(x.sequence?'Xem đoạn':'Xem câu'):x.sequence?(x.sequence.flow?'Tiếp tục ôn':'Ôn cả đoạn'):x.session?.step===4?'Tiếp tục · Lần '+x.session.round+'/'+reviewRounds:x.retry?'Học lại':x.session?'Tiếp tục':'Bắt đầu ôn':'Thêm câu đã thuộc'
  const info=x?dates(x)+(x.sequence?' · '+x.sequence.lines.length+' câu':''):db.list.some(item=>item.sequence&&!item.learned)?'Đoạn sẽ đến hạn ôn một ngày sau khi bạn học xong.':'Học một câu hôm nay để ngày mai ôn lại.'
  return '<section class="card review"><span class="medal">'+icon('review')+'</span><div><div class="tag">'+label+'</div><h3>'+(x?esc(x.ref):'Chưa có câu cần ôn')+'</h3><small>'+info+'</small></div>'+btn(action,x?(done?'detail':'start')+'('+id(x)+')':'edit(-1,true)','outline')+'</section>'+
- (all.length?'<details><summary>Lịch ôn tập · '+pending.length+unit+' cần ôn</summary><p class="muted">Ôn ở bước 100% hai lượt. Đoạn từ 6 câu trở lên chỉ ôn một lượt. Ôn lại sau 1 ngày và 5 ngày kể từ khi học xong, rồi cứ 10 ngày ôn một lần. Nếu bạn ôn sớm, lịch ôn vẫn giữ nguyên.</p>'+all.map(y=>btn(icon('review')+'<span><b>'+esc(y.ref)+'</b><small>'+dates(y)+'</small></span>'+icon('next'),'start('+id(y)+')','item')).join('')+'</details>':'')
+ (all.length?'<details><summary>Lịch ôn tập · '+pending.length+unit+' cần ôn</summary><p class="muted">Ôn ở bước 100% hai lượt. Đoạn từ 6 câu trở lên chỉ ôn một lượt. Ôn lại sau 1 ngày và 5 ngày kể từ khi học xong, rồi cứ 10 ngày ôn một lần. Khi bạn ôn xong trước hạn, ngày ôn tiếp theo sẽ lùi 1 ngày. Mỗi mục chỉ được tính một lần mỗi ngày. Luyện riêng từng câu không đổi lịch ôn cả đoạn.</p>'+all.map(y=>btn(icon('review')+'<span><b>'+esc(y.ref)+'</b><small>'+dates(y)+'</small></span>'+icon('next'),'start('+id(y)+')','item')).join('')+'</details>':'')
 }
 function rows(list){return list.map(x=>btn(icon('book')+'<span><b>'+esc(x.ref)+'</b><small class="clip">'+esc(x.version)+' · '+esc(x.text)+'</small>'+(x.learned?'<small>'+dates(x)+'</small>':'')+'</span><strong class="status '+(x.learned?'':'new')+'">'+(x.sequence?seqCount(x):x.learned?'Đã thuộc':x.session?x.session.step*25+'%':'Mới')+'</strong>'+icon('next'),'detail('+id(x)+')','item')).join('')||'<p>Chưa có câu Kinh Thánh nào.</p>'}
 function home(){
  page='home';today=day()
- const a=db.list,L=a.find(x=>x.learned===today),R=a.find(x=>x.review===today)
+ const a=db.list,fresh=vault.isStarter(),L=a.find(x=>x.learned===today),R=a.find(x=>x.review===today)
  const studied=L||a.some(x=>x.sequence?.date===today)
  const current=a.filter(x=>x.sequence&&!x.learned&&(x.sequence.done||x.sequence.flow)).sort((x,y)=>(y.sequence.touch||0)-(x.sequence.touch||0))[0]
- const x=current||L||a.find(x=>!x.learned&&x.session)||[...a].reverse().find(x=>!x.learned&&x.sequence)||a.find(x=>!x.learned)
+ const x=fresh?a[0]:current||L||a.find(x=>!x.learned&&x.session)||[...a].reverse().find(x=>!x.learned&&x.sequence)||a.find(x=>!x.learned)
  const n=Number(!!studied)+Number(!!R&&!dueNow().length)
  show('<div id="backupAlert">'+vault.notice()+'</div><div class="heading"><div class="tag">'+new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</div><div class="row"><h1>Học và ôn</h1><div class="progress"><div class="ring" style="--n:'+n*50+'%"></div>Đã xong '+n+'/2</div></div></div>'+
  (x?.sequence?passageHero(x):'<section class="card hero"><div><div class="tag">'+icon(L?'check':'book')+(L?'Đã học hôm nay':'Câu Kinh Thánh mới')+'</div>'+(x?'<h2>'+esc(x.ref)+' '+badge(x)+'</h2><p class="verse">'+esc(x.text)+'</p>'+btn((L?'Xem câu':x.session?'Học tiếp':'Bắt đầu học')+icon('arrow'),(L?'detail':'start')+'('+id(x)+')','btn'):'<h2>Chọn phần Kinh Thánh tiếp theo</h2><br>'+btn('Thêm mới','edit(-1)','btn'))+'</div></section>')+
  reviewPanel()+
- '<div class="row section"><h3>Thư viện</h3>'+btn('Xem tất cả '+icon('next'),'library()','link')+'</div>'+rows([...a].reverse().slice(0,3)))
+ '<div class="row section"><h3>Thư viện</h3>'+btn('Xem tất cả '+icon('next'),'library()','link')+'</div>'+rows(fresh?a:[...a].reverse().slice(0,3)))
 }
 // Display tags retain Vietnamese accents. Search tolerates missing tone marks.
 const tagLimit=5
@@ -1088,8 +1097,8 @@ function checkRun(f){
  if(f.kind==='review'&&f.round<seqRounds(v))return launchRun(makeRun('review',0,total-1,2),false,f)
  delete s.flow
  const reviewing=f.kind==='review'
- if(reviewing)logReview(v)
- else{
+ const credit=reviewing?logReview(v):''
+ if(!reviewing){
    recentJoin={entry:v,at:Date.now()}
    s.done=f.hi+1;s.date=day();s.touch=Date.now()
    if(s.done===total){v.learned=day();v.nextDue=plus(v.learned,1)}
@@ -1100,7 +1109,7 @@ function checkRun(f){
  const next=finished?'':esc(s.lines[s.done].num)
  const dueList=dueNow()
  show(back()+'<div class="tag ok">'+icon('check')+title+'</div><h2>'+esc(v.ref)+' '+badge(v)+'</h2>'+seqMeter(v)+
- (finished?'<p class="muted">'+dates(v)+'</p>':
+ (finished?'<p class="muted">'+dates(v)+'</p>'+credit:
    '<div class="seq-actions">'+btn('Học tiếp câu '+next+icon('arrow'),'seqStart()','btn')+btn('Để ngày mai','home()','outline')+'</div>')+
  resultLines(f)+(finished?seqReflection()+
  (reviewing&&dueList.length?btn('Ôn tiếp · Còn '+dueList.length+' mục','start('+id(dueList[0])+')','outline wide'):'')+btn('Hoàn tất','home()','btn wide'):''),
@@ -1284,13 +1293,14 @@ function finishRound(){
  const result=parts.map((p,j)=>j%2?recallWord(p,(j-1)/2,missed):esc(p)).join('')
  const summary=missed.size?'<p class="wrong">Bạn chưa nhớ '+missed.size+' từ được tô đỏ dưới đây.</p>':''
  const r=v.session.round,total=roundCount(),finished=r>=total
+ let credit=''
  if(finished){
-   if(mode)logReview(v);else{v.learned=day();v.nextDue=plus(v.learned,1)}
+   if(mode)credit=logReview(v);else{v.learned=day();v.nextDue=plus(v.learned,1)}
    delete v.session
  }else v.session={step:4,round:r+1,draft:'',initials:true,left:passage.map((_,i)=>i)}
  save()
  const status=mode&&finished?'Đã ôn xong · '+total+'/'+total:'Đã hoàn thành lần '+r+'/'+total
- show(back()+'<div class="tag ok">'+icon('check')+status+'</div><h2>'+esc(v.ref)+'</h2>'+summary+'<p class="verse ok">'+result+'</p>'+(finished?'<p>'+dates(v)+'</p>'+(mode&&dueNow().length?btn(dueNow().some(y=>y.sequence)?'Ôn tiếp · Còn '+dueNow().length+' mục':'Ôn câu tiếp theo · Còn '+dueNow().length+' câu','start('+id(dueNow()[0])+')','outline wide'):'')+note('prayer','Sau khi suy ngẫm Lời Chúa, bạn muốn thưa gì với Ngài?')+btn('Hoàn tất','home()','btn wide'):btn('Tiếp tục · Lần '+(r+1)+'/'+total,'practice()','btn wide')),true)
+ show(back()+'<div class="tag ok">'+icon('check')+status+'</div><h2>'+esc(v.ref)+'</h2>'+summary+'<p class="verse ok">'+result+'</p>'+(finished?'<p>'+dates(v)+'</p>'+credit+(mode&&dueNow().length?btn(dueNow().some(y=>y.sequence)?'Ôn tiếp · Còn '+dueNow().length+' mục':'Ôn câu tiếp theo · Còn '+dueNow().length+' câu','start('+id(dueNow()[0])+')','outline wide'):'')+note('prayer','Sau khi suy ngẫm Lời Chúa, bạn muốn thưa gì với Ngài?')+btn('Hoàn tất','home()','btn wide'):btn('Tiếp tục · Lần '+(r+1)+'/'+total,'practice()','btn wide')),true)
 }
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today!==day()&&document.querySelector('.hero'))home()})
@@ -1699,11 +1709,11 @@ async function sync(kind='manual',sourceKey=''){
        remember(head,hash,raw);note='Thư viện đã đồng bộ.';return
      }
      if(!db.list.length||raw===seed){
-       ask(files,'Thư viện trên máy trống hoặc chỉ có câu mẫu. Hãy kiểm tra bản trên Drive.');return
+       ask(files,'Thư viện trên máy trống hoặc chỉ có các mục mẫu. Hãy kiểm tra bản trên Drive.');return
      }
    }
    if(!db.list.length&&head)fail('Thư viện trống. Heartword sẽ giữ nguyên dữ liệu trên Drive.')
-   if(head&&raw===seed)fail('Chỉ có câu mẫu trên máy. Hãy khôi phục từ Drive trước.')
+   if(head&&raw===seed)fail('Trên máy chỉ có các mục mẫu. Hãy khôi phục từ Drive trước.')
    phase='Đang lưu vào Google Drive…';paint()
    const before=await driveFiles()
    writable(raw)
@@ -1850,7 +1860,7 @@ window.addEventListener('online',()=>tick(true))
 window.addEventListener('pageshow',()=>tick(true))
 document.addEventListener('visibilitychange',()=>tick(true))
 if(typeof setInterval==='function')setInterval(()=>tick(true),90000)
-return {persist,exportFile,confirmExport,restoreFile,oldFile,notice,paint,open,toggle,prepare,connect,auto,sync,disconnect,disconnectLogin,history:restoreVersion}
+return {isStarter:()=>db.list.length===5&&JSON.stringify(db)===seed,persist,exportFile,confirmExport,restoreFile,oldFile,notice,paint,open,toggle,prepare,connect,auto,sync,disconnect,disconnectLogin,history:restoreVersion}
 })()
 
 home()
