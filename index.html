@@ -871,6 +871,85 @@ body:has(#phone) header,.narrow:has(#phone)>.steps,.narrow:has(#phone)>.tag{disp
  #kg[lang=en] .kr-enter .kg-back{padding-left:0}
 }
 
+/* The microphone remains reachable on both step-five keyboards. */
+.read-tools{display:flex;align-items:center;justify-content:center;gap:14px;margin:-4px 0 5px}
+.read-tools .toggle,.read-entry{font-size:14px;min-height:40px;margin:0;padding:5px 10px}
+.read-entry{color:#245f4e;background:#e1ede5;gap:6px;border-radius:10px}
+.read-entry:hover{background:#d4e9de}
+.read-entry svg{width:19px;height:19px}
+#dock:has(.read-entry) .read-entry{padding:6px 10px;min-height:42px}
+#dock:has(.read-entry) .restore-keys{min-width:42px}
+.restore-keys svg{display:none}
+@media(max-width:560px){
+ #dock:has(#phone) #phone{flex:1 1 78px;width:78px}
+ #dock:has(#phone) #controls:has(.read-entry){min-width:0}
+ #dock:has(#phone) .read-entry{padding:6px;white-space:nowrap;gap:3px}
+ .restore-keys svg{display:block}
+ .restore-keys span{display:none}
+ .read-tools{gap:8px}
+}
+@media(max-width:380px){#dock:has(#phone) .read-entry span{display:none}#dock:has(#phone) .read-entry{width:42px}}
+@media(max-height:460px){.read-tools{margin:0 0 3px}.read-tools button{min-height:30px;padding:2px 9px}}
+#recital{margin:16px 0;padding:22px 26px 24px;background:#fff;border:1px solid #dedfd9;border-radius:18px;box-shadow:0 3px 6px #25465d04}
+#recital [hidden]{display:none}
+#recital .read-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.read-head label{margin:0;display:flex;align-items:center;gap:8px;font-size:17px}
+.read-head label svg{color:#29654e}
+#recital .link{font-size:14px;padding:5px 2px}
+#recital .read-prompt{margin:6px 0 12px}
+#recital .read-prefix{margin:7px 0;color:#48605d;max-height:4.6em;overflow:auto}
+#recital textarea{display:block;font-size:18px;line-height:1.55;margin:0;min-height:120px;background:#fcfbf7}
+#recital textarea:read-only{border-color:#448167;background:#f1f8f3}
+#recital .read-info{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:48px;margin-bottom:6px}
+#readStatus{color:#4e676d;font-size:14px;line-height:1.45;padding:6px 0}
+#readStatus.wrong{color:#a43920}
+#readStatus.listening{font-weight:650;color:#216344}
+#readStatus.listening:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;background:#2b8058;box-shadow:0 0 0 4px #dff0e5}
+#readClear{flex:none;min-width:42px}
+.read-actions{display:flex;align-items:center;gap:10px}
+.read-actions button{flex:1;padding:12px 8px;min-height:48px;gap:7px}
+.read-actions .btn:disabled{opacity:1;color:#687576;background:#e9ece8}
+#readMic.listening{background:#933d27;color:white;border-color:#933d27}
+#readTip{display:block;line-height:1.5;margin-top:14px}
+#readResult{border-top:1px solid #e5e6de;margin-top:16px;padding:16px 0 0;scroll-margin-top:20px}
+#readResult b{display:flex;align-items:center;gap:7px}
+#readResult .verse{font-size:22px;line-height:1.7;margin:10px 0}
+#readResult del{color:#8f301f;background:#fcefec;text-decoration-thickness:2px}
+#readResult ins{color:#216344;background:#e8f4eb;text-decoration:underline;text-underline-offset:.15em;font-weight:600}
+#readResult small{display:block;margin-bottom:6px}
+#readResult .read-actions{margin-top:12px}
+#readResult .btn{background:#29684f}
+@media(max-width:550px){
+ #recital{padding:12px 14px 16px;margin:10px 0 0;border-radius:15px}
+ .read-head label{font-size:16px;gap:5px}
+ #recital .read-prompt{font-size:15px}
+ .read-actions{gap:7px}
+ .read-actions button{font-size:14px;padding:10px 5px;gap:4px}
+ .read-actions button svg{width:19px}
+ #recital textarea{font-size:17px;min-height:110px}
+}
+#readResult{scroll-margin-bottom:28px;outline:none}
+#readResult:focus-visible{outline:2px solid #38735e;outline-offset:6px;border-radius:5px}
+#readResult:focus:not(:focus-visible){outline:none}
+@media(max-width:560px){
+ #dock:has(#phone) #controls:has(.read-entry) input{flex:1 1 84px;width:84px}
+}
+@media(max-width:360px){
+ #recital #readKeys{gap:4px;font-size:13px}
+ #recital #readKeys svg{display:none}
+ #recital .read-head{gap:4px}
+}
+@media(max-height:655px) and (max-width:700px){
+ body:has(#recital) header{display:none}
+ .narrow:has(#recital)>.section{margin-top:0;float:left;margin-right:12px}
+ .narrow:has(#recital)>h2{font-size:18px;line-height:44px}
+ .narrow:has(#recital) .steps{clear:both;margin:8px 0}
+ #recital{padding:8px 12px 12px}
+ #recital textarea{min-height:94px;padding:8px}
+ #recital .read-info{margin-bottom:3px}
+ #recital .read-prompt{margin:3px 0 8px}
+ #readTip{margin-top:8px;line-height:1.4}
+}
 </style>
 <!-- Noto Serif, Greek subset. Copyright 2010, 2012-2020 Google Inc., 2015-2020 Google LLC.
 License: OFL-1.1
@@ -992,7 +1071,7 @@ License: GPL-3+
 License-Reference: /usr/share/common-licenses/GPL-3
  -->
 <header><nav id="nav"></nav></header><div id="warn"></div><main id="app"></main><script>
-const paths={grid:'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16',greek:'M20 5l-5.6 11.2Q12 21 8 19Q4 18 4 12Q4 6 8 5Q12 4 14 10l3 7Q18 20 21 18',outside:'M14 4h6v6M19 5L9 15M18 14v6H4V6h6',cards:'M7 6L3 7l3 14 11-2 M9 3l11 1-1 13-11-1z M12 9l4 .4',award:'M8 14L5 22l6-2 2 2 1-6m2-2 3 8-5-2M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM9 9l2 2 4-4',pause:'M9 5v14M15 5v14',flip:'M6 6a8 8 0 0 1 13 5M19 6v5h-5M18 18A8 8 0 0 1 5 13M5 18v-5h5',bolt:'M14 2L4 14h7l-1 8 10-13h-7z',one:'M5 4h14v16H5z M9 9h6 M9 13h4',multi:'M7 3h13v15H7z M4 6v15h13 M10 7h7 M10 10.5h7 M10 14h4',pen:'M4 16L16 4l4 4L8 20l-5 1z M14 6l4 4',chain:'M9 15l6-6 M11 6l2-2a5 5 0 0 1 7 7l-3 3 M13 18l-2 2a5 5 0 0 1-7-7l3-3',cloud:'M6 18H5a4 4 0 0 1 0-8 7 7 0 0 1 13.5-1A4.5 4.5 0 1 1 19 18h-1 M12 21V11 M8 15l4-4 4 4',file:'M5 3h10l4 4v14H5z M12 8v8m-3-3 3 3 3-3',label:'M3 3h8l10 10-8 8L3 11z M7 7h.01',search:'M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0a7.5 7.5 0 1 1 15 0',close:'M6 6l12 12M18 6 6 18',down:'M6 9l6 6 6-6',book:'M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15M5 8l4 1m6 0 4-1',today:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4',lib:'M3 4v16M8 4v16m4-15 5-1 4 15-5 1z',
+const paths={mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6',stop:'M6 6h12v12H6z',keyboard:'M2 5h20v14H2zM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8',grid:'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16',greek:'M20 5l-5.6 11.2Q12 21 8 19Q4 18 4 12Q4 6 8 5Q12 4 14 10l3 7Q18 20 21 18',outside:'M14 4h6v6M19 5L9 15M18 14v6H4V6h6',cards:'M7 6L3 7l3 14 11-2 M9 3l11 1-1 13-11-1z M12 9l4 .4',award:'M8 14L5 22l6-2 2 2 1-6m2-2 3 8-5-2M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM9 9l2 2 4-4',pause:'M9 5v14M15 5v14',flip:'M6 6a8 8 0 0 1 13 5M19 6v5h-5M18 18A8 8 0 0 1 5 13M5 18v-5h5',bolt:'M14 2L4 14h7l-1 8 10-13h-7z',one:'M5 4h14v16H5z M9 9h6 M9 13h4',multi:'M7 3h13v15H7z M4 6v15h13 M10 7h7 M10 10.5h7 M10 14h4',pen:'M4 16L16 4l4 4L8 20l-5 1z M14 6l4 4',chain:'M9 15l6-6 M11 6l2-2a5 5 0 0 1 7 7l-3 3 M13 18l-2 2a5 5 0 0 1-7-7l3-3',cloud:'M6 18H5a4 4 0 0 1 0-8 7 7 0 0 1 13.5-1A4.5 4.5 0 1 1 19 18h-1 M12 21V11 M8 15l4-4 4 4',file:'M5 3h10l4 4v14H5z M12 8v8m-3-3 3 3 3-3',label:'M3 3h8l10 10-8 8L3 11z M7 7h.01',search:'M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0a7.5 7.5 0 1 1 15 0',close:'M6 6l12 12M18 6 6 18',down:'M6 9l6 6 6-6',book:'M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15M5 8l4 1m6 0 4-1',today:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-11 5 2 2 4-4',lib:'M3 4v16M8 4v16m4-15 5-1 4 15-5 1z',
 plus:'M12 4v16M4 12h16',arrow:'M3 12h17m-6-6 6 6-6 6',back:'M21 12H4m6-6-6 6 6 6',review:'M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v5l3 2',check:'M4 12l5 5L20 6',next:'M9 6l6 6-6 6'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),btn=(s,f,c='',title='')=>'<button type="button" class="'+c+'" onclick="'+f+'" '+(title?'aria-label="'+title+'" title="'+title+'"':'')+'>'+s+'</button>'
@@ -1001,13 +1080,14 @@ let db={"list":[{"ref":"Thi Thiên 119:11","version":"2010","text":"Con giấu l
 const libraryKey='heartword:'+new URL('./',location.href).pathname
 function save(){return vault.persist()}
 function show(html,narrow=false){
+ Recite.leave()
  if(page!=='greek'&&location.hash==='#greek')try{history.replaceState(null,'',location.pathname+location.search)}catch{}
  vault.updateWarning()
  const inGreek=page==='greek',english=inGreek&&Koine.language==='en'
  if(document.documentElement)document.documentElement.lang=english?'en':'vi'
  document.title=inGreek?(english?'Heartword · Koinē Greek':'Heartword · Tiếng Hy Lạp Koinē'):'Heartword · Học thuộc Kinh Thánh'
  const add=english?'Add':'Thêm mới'
- $('nav').innerHTML=btn(icon('book')+'Heartword','home()','brand')+[['today',english?'Today':'Hôm nay','home'],['lib',english?'Library':'Thư viện','library'],['greek',english?'Greek':'Hy Lạp','greek']].map(([k,t,p])=>btn(icon(k)+'<span class="navtext">'+t+'</span>',p+'()',page===p?'active':'',p==='greek'?(english?'Koinē Greek':'Tiếng Hy Lạp'):t)).join('')+btn(icon('plus')+'<span class="navtext">'+add+'</span>','edit(-1)','btn',add)
+ $('nav').innerHTML=btn(icon('book')+'Heartword','home()','brand',english?'Heartword · Today':'Heartword · Hôm nay')+[['lib',english?'Library':'Thư viện','library'],['greek',english?'Greek':'Hy Lạp','greek']].map(([k,t,p])=>btn(icon(k)+'<span class="navtext">'+t+'</span>',p+'()',page===p?'active':'',p==='greek'?(english?'Koinē Greek':'Tiếng Hy Lạp'):t)).join('')+btn(icon('plus')+'<span class="navtext">'+add+'</span>','edit(-1)','btn',add)
  $('app').innerHTML=narrow?'<div class="narrow">'+html+'</div>':html;scrollTo(0,0)
 }
 const id=x=>db.list.indexOf(x),back=()=>'<div class="section">'+btn(icon('back')+' Quay lại',page+'()')+'</div>',badge=x=>'<span class="pill">'+esc(x.version)+'</span>'
@@ -1663,7 +1743,7 @@ function readyRun(){
  case 'join':
    label='Đã học câu '+esc(s.lines[f.hi].num)+' · 2 lượt'
    heading=f.hi?'Nối câu '+range:'Nhớ lại câu '+range
-   copy=f.hi?'Gõ chữ cái đầu như trước. Câu tiếp theo sẽ tự hiện, bạn không cần gõ số câu.':'Thêm một lượt nữa để hoàn thành câu đầu tiên.'
+   copy=f.hi?'Gõ chữ cái đầu hoặc đọc thuộc từng câu. Câu tiếp theo sẽ tự hiện, bạn không cần đọc số câu.':'Thêm một lượt nữa để hoàn thành câu đầu tiên.'
    cta=f.hi?'Nối câu '+range:'Nhớ lại lần 3';break
  case 'review':
    label='Đã ôn xong lượt 1/2';heading='Ôn cả đoạn'
@@ -1883,12 +1963,213 @@ function keepVisible(){
 window.addEventListener('resize',keepVisible)
 window.visualViewport?.addEventListener('resize',keepVisible)
 window.visualViewport?.addEventListener('scroll',()=>{if($('phone')&&document.activeElement===$('phone'))keepVisible()})
+// Align spoken Vietnamese in order. Keep tones and đ. A hyphenated name can be
+// spoken as several syllables but is still one word in the memorization session.
+function compareRecitation(expected,transcript){
+ const split=list=>list.flatMap((w,index)=>w.split(/[-’']/u).map(t=>({text:t,index,key:t.normalize('NFC').toLocaleLowerCase('vi')})))
+ const a=split(expected),b=split(words(transcript))
+ let head=0,n=a.length,m=b.length
+ while(head<n&&head<m&&a[head].key===b[head].key)head++
+ if(head===n&&head===m)return {exact:true}
+ // Trim the matching edges and bound memory if someone pastes an entire book.
+ while(n>head&&m>head&&a[n-1].key===b[m-1].key){n--;m--}
+ const rows=n-head,cols=m-head
+ if((rows+1)*(cols+1)>2000000)return {tooLong:true}
+ const stride=cols+1,dir=new Uint8Array((rows+1)*stride)
+ const cost=Uint32Array.from({length:stride},(_,j)=>j)
+ // 0 = match, 1 = different, 2 = missing, 3 = extra.
+ for(let i=1;i<=rows;i++){
+   let prev=cost[0]
+   cost[0]=i
+   for(let j=1;j<=cols;j++){
+     const old=cost[j],same=a[head+i-1].key===b[head+j-1].key
+     const replace=prev+Number(!same),omit=old+1,insert=cost[j-1]+1
+     const best=Math.min(replace,omit,insert)
+     dir[i*stride+j]=best===replace?(same?0:1):best===omit?2:3
+     cost[j]=best
+     prev=old
+   }
+ }
+ const missed=new Set(),out=[]
+ let extra=0,i=rows,j=cols
+ while(i||j){
+   const action=!i?3:!j?2:dir[i*stride+j]
+   const want=action===3?null:a[head+ --i],heard=action===2?null:b[head+ --j]
+   if(action===0){out.push(esc(want.text));continue}
+   if(want)missed.add(want.index)
+   else extra++
+   out.push((heard?'<del>'+esc(heard.text)+'</del>':'')+(action===1?' ':'')+(want?'<ins>'+esc(want.text)+'</ins>':''))
+ }
+ const plain=t=>esc(t.text)
+ return {matched:expected.length-missed.size,extra,
+   html:[...a.slice(0,head).map(plain),...out.reverse(),...a.slice(n).map(plain)].join(' ')}
+}
+
+const Recite=(()=>{
+ let preferred=false,active=null,dispose=null
+ const entry=btn(icon('mic')+'<span>Giọng nói</span>','Recite.open()','read-entry','Đọc thuộc bằng giọng nói tiếng Việt')
+ function leave(){
+   if(dispose)dispose()
+   dispose=null
+ }
+ function pause(){if(active)active.cancel()}
+ window.addEventListener('pagehide',pause)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+ function open(){
+   const session=lesson(),host=$('exercise')
+   if(session?.step!==4||!session.left.length||!host)return
+   leave()
+   preferred=true
+   const indices=[...session.left].sort((a,b)=>a-b)
+   const expected=indices.map(i=>passage[i]),count=expected.length
+   const prefix=indices[0]?parts.slice(0,2*indices[0]+1).join('').trim():''
+   const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+   const supported=typeof Speech==='function'&&window.isSecureContext!==false
+   const fallback='Chạm vào ô bên trên rồi dùng micrô trên bàn phím tiếng Việt hoặc gõ câu trả lời.'
+   const privacy='Trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng. Heartword không lưu âm thanh hay bản chép.'
+   const help=supported?privacy:(window.isSecureContext===false?'Mở trang qua HTTPS để dùng micrô trực tiếp. ':'Trình duyệt này chưa hỗ trợ đọc trực tiếp. ')+fallback
+   host.innerHTML='<section id="recital" lang="vi" aria-label="Đọc thuộc bằng tiếng Việt">'+
+    '<div class="read-head"><label for="readText">'+icon('mic')+'Đọc thuộc</label>'+
+    '<button id="readKeys" type="button" class="link">'+icon('keyboard')+'Gõ chữ cái đầu</button></div>'+
+    (prefix?'<p class="read-prefix">Đã gõ · '+esc(prefix)+'</p>':'')+
+    '<p class="read-prompt">'+(prefix?'Đọc tiếp '+count+' từ còn lại.':'Đọc cả câu bằng tiếng Việt ('+count+' từ), bỏ qua địa chỉ.')+'</p>'+
+    '<textarea id="readText" rows="3" aria-describedby="readStatus readTip" autocomplete="off" spellcheck="false" placeholder="Lời bạn đọc sẽ hiện ở đây…"></textarea>'+
+    '<div class="read-info"><div id="readStatus" role="status"></div><button id="readClear" class="link" type="button" hidden>Xóa</button></div>'+
+    '<div class="read-actions" id="readActions"><button id="readMic" type="button" class="outline" aria-describedby="readTip"'+(supported?'':' hidden')+'></button>'+
+    '<button id="readCheck" type="button" class="btn" disabled>'+icon('check')+'Kiểm tra</button></div>'+
+    '<small id="readTip">'+help+'</small><div id="readResult" tabindex="-1" hidden></div></section>'
+   const input=$('readText'),mic=$('readMic'),status=$('readStatus'),check=$('readCheck'),reset=$('readClear')
+   const result=$('readResult'),actions=$('readActions'),tip=$('readTip')
+   let closed=false
+   const current=()=>!closed&&input===$('readText')&&session===lesson()
+   function message(s,css=''){status.textContent=s;status.className=css}
+   function update(){
+     const hasText=!!input.value.trim(),busy=!!active
+     input.readOnly=busy
+     check.disabled=busy||!hasText
+     reset.hidden=busy||!hasText
+     mic.className=busy?'outline listening':'outline'
+     mic.disabled=!!active?.stopping
+     mic.innerHTML=busy?icon('stop')+(active.stopping?'Đang dừng…':'Dừng'):icon('mic')+(hasText?'Đọc tiếp':'Bắt đầu đọc')
+     actions.hidden=tip.hidden=!result.hidden
+   }
+   function edit(){
+     result.hidden=true
+     result.innerHTML=''
+     message(input.value.trim()?'Bạn có thể sửa những từ máy nghe nhầm.':supported?'Chọn “Bắt đầu đọc” để bật micrô.':'Dùng micrô của bàn phím hoặc gõ vào ô trên.')
+     update()
+   }
+   function startMic(){
+     if(!current()||active||!supported)return
+     const before=input.value
+     let engine,timeout
+     const task={stopping:false,cancel:()=>finish('Đã tắt micrô.',true)}
+     active=task
+     const listening=()=>active===task&&current()
+     function finish(note='',abort=false){
+       if(active!==task)return
+       active=null
+       clearTimeout(timeout)
+       if(engine){
+         engine.onstart=engine.onresult=engine.onend=engine.onerror=null
+         if(abort)try{engine.abort()}catch{}
+       }
+       if(!current())return
+       edit()
+       if(note)message(note,abort&&note!=='Đã tắt micrô.'?'wrong':'')
+       else if(input.value===before)message('Chưa nghe rõ. Hãy thử lại hoặc dùng micrô trên bàn phím.','wrong')
+     }
+     function failed(code){
+       const reason={
+         'not-allowed':'Hãy cho phép trang này dùng micrô trong cài đặt trình duyệt.',
+         'service-not-allowed':'Trình duyệt đã chặn dịch vụ nhận dạng giọng nói.',
+         'audio-capture':'Không mở được micrô. Hãy kiểm tra thiết bị và quyền truy cập.',
+         'network':'Không kết nối được dịch vụ nhận dạng. Hãy kiểm tra mạng.',
+         'no-speech':'Chưa nghe thấy giọng nói. Hãy thử lại.',
+         'language-not-supported':'Trình duyệt này chưa nhận dạng được tiếng Việt.',
+         'aborted':'Đã tắt micrô.'
+       }[code]||'Không thể nhận dạng giọng nói lúc này.'
+       finish(reason+(code==='aborted'||code==='no-speech'?'':' '+fallback),true)
+     }
+     task.stop=()=>{
+       if(!listening()||task.stopping)return
+       task.stopping=true
+       message('Đang nhận những từ cuối…')
+       update()
+       timeout=setTimeout(()=>finish('Đã tắt micrô. Hãy kiểm tra lại phần cuối câu.',true),5000)
+       try{engine.stop()}catch{task.cancel()}
+     }
+     result.hidden=true
+     update()
+     message('Đang mở micrô… Hãy cho phép truy cập nếu được hỏi.')
+     try{
+       engine=new Speech()
+       engine.lang='vi-VN'
+       engine.continuous=true
+       engine.interimResults=true
+       engine.onstart=()=>{
+         if(listening()&&!task.stopping)message('Đang nghe tiếng Việt…','listening')
+       }
+       engine.onresult=e=>{
+         if(!listening())return
+         // Results include past final phrases. Rebuild instead of appending each event.
+         const heard=Array.from(e.results,r=>r[0]?.transcript.trim()).filter(Boolean).join(' ')
+         input.value=heard?[before.trimEnd(),heard].filter(Boolean).join(' '):before
+         input.scrollTop=input.scrollHeight
+       }
+       engine.onerror=e=>{if(listening())failed(e.error)}
+       engine.onend=()=>finish()
+       engine.start()
+     }catch(e){failed(e.name==='NotAllowedError'?'not-allowed':'unavailable')}
+   }
+   function compare(){
+     if(!current()||active||!result.hidden)return
+     const value=input.value
+     if(!words(value).length){message('Hãy đọc hoặc nhập câu trả lời trước khi kiểm tra.','wrong');return}
+     const diff=compareRecitation(expected,value)
+     if(diff.tooLong){message('Đoạn này quá dài để so sánh. Hãy kiểm tra xem bạn có đọc thừa câu nào không.','wrong');return}
+     result.hidden=false
+     result.innerHTML=diff.exact?
+       '<b class="ok">'+icon('check')+'Chính xác · '+count+'/'+count+' từ</b><div class="read-actions"><button type="button" class="btn" id="readNext">Tiếp tục</button></div>':
+       '<b>'+diff.matched+'/'+count+' từ khớp'+(diff.extra?' · Thừa '+diff.extra+' từ':'')+'</b>'+
+       '<p class="verse">'+diff.html+'</p><small>Từ gạch ngang cần bỏ. Từ gạch dưới cần đọc.</small>'+
+       '<div class="read-actions"><button type="button" class="outline" id="readEdit">Sửa bản chép</button><button type="button" class="btn" id="readRetry">Đọc lại</button></div>'
+     message(diff.exact?'Đã khớp với câu Kinh Thánh.':'Chưa tính lượt này. Bạn có thể thử lại.')
+     update()
+     if(diff.exact){
+       $('readNext').onclick=()=>{
+         if(!current()||input.value!==value||active||result.hidden)return
+         leave()
+         session.left=[]
+         session.errors=0
+         exercise()
+       }
+     }else{
+       $('readEdit').onclick=()=>{edit();input.focus()}
+       $('readRetry').onclick=()=>{input.value='';edit();if(supported)startMic();else input.focus()}
+     }
+     result.focus({preventScroll:true})
+     result.scrollIntoView({block:'nearest'})
+   }
+   dispose=()=>{closed=true;pause()}
+   $('readKeys').onclick=()=>{preferred=false;practice()}
+   mic.onclick=()=>{if(active)active.stop();else startMic()}
+   check.onclick=compare
+   reset.onclick=()=>{if(!active){input.value='';edit()}}
+   input.oninput=()=>{if(!active)edit()}
+   edit()
+   scrollTo(0,0)
+ }
+ return {entry,open,leave,get preferred(){return preferred}}
+})()
+
 function recallWord(word,index,missed){
  return '<span class="'+(missed.has(index)?'missed':'ok')+'">'+esc(word)+'</span>'
 }
 function exercise(){
  const session=lesson(),{left,step}=session
  if(!left.length&&step===4)return v.sequence?seqFinishLine():finishRound()
+ if(step===4&&Recite.preferred)return Recite.open()
  const missed=new Set(session.missed||[]),missing=new Set(left),ordered=[...left].sort((a,b)=>a-b)
  if(!missing.has(selected))selected=ordered[0]
  $('passage').innerHTML=parts.map((p,j)=>{
@@ -1910,7 +2191,7 @@ function exercise(){
    $('controls').innerHTML='<div class="options">'+choices.map(j=>btn(esc(passage[j]),'choose('+j+')','chip')).join('')+'</div>'
  }else if(db.phone){
    if(!$('phone')){
-     $('controls').innerHTML='<div class="row"><input id="phone" aria-label="Gõ chữ cái đầu của từ tiếp theo" placeholder="Gõ ở đây" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">'+btn('Phím ứng dụng','keyboard(false)','link','Dùng bàn phím của ứng dụng')+'</div>'
+     $('controls').innerHTML='<div class="row"><input id="phone" aria-label="Gõ chữ cái đầu của từ tiếp theo" placeholder="Gõ ở đây" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text">'+(step===4?Recite.entry+btn(icon('keyboard')+'<span>Phím ứng dụng</span>','keyboard(false)','link restore-keys','Dùng bàn phím của ứng dụng'):btn('Phím ứng dụng','keyboard(false)','link','Dùng bàn phím của ứng dụng'))+'</div>'
      const input=$('phone')
      input.addEventListener('input',()=>{
        const letter=Array.from(input.value).find(c=>/[\p{L}\p{N}]/u.test(c))
@@ -1925,7 +2206,8 @@ function exercise(){
    if(passage.some(w=>/^\d/.test(w)))rows.unshift('1234567890')
    const extra=[...new Set(passage.map(w=>fold(w)[0]).filter(c=>!/[a-z0-9]/.test(c)))]
    if(extra.length)rows.push(extra.join(''))
-   $('controls').innerHTML=btn('Dùng bàn phím điện thoại','keyboard(true)','toggle link')+'<div id="keys">'+rows.map(row=>'<div>'+Array.from(row,c=>btn(esc(c),'initial(this.textContent)','key')).join('')+'</div>').join('')+'</div>'
+   const switchKeys=btn(step===4?'Phím điện thoại':'Dùng bàn phím điện thoại','keyboard(true)','toggle link','Dùng bàn phím điện thoại')
+   $('controls').innerHTML=(step===4?'<div class="read-tools">'+switchKeys+Recite.entry+'</div>':switchKeys)+'<div id="keys">'+rows.map(row=>'<div>'+Array.from(row,c=>btn(esc(c),'initial(this.textContent)','key')).join('')+'</div>').join('')+'</div>'
  }
  keepVisible()
 }
